@@ -94,6 +94,33 @@ def claim_labels(text: str) -> Dict[str, int]:
     return counts
 
 
+def _row(line: str) -> List[str]:
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+
+def assumption_owners(body: str) -> Tuple[str, str]:
+    """Whether every assumption names an owner: an owner column in a table, or an owner on every list item."""
+    lines = body.splitlines()
+    for i, line in enumerate(lines[:-1]):
+        if line.strip().startswith("|") and re.match(r"^\s*\|?\s*:?-{3,}", lines[i + 1]):
+            columns = _row(line)
+            owner = next((k for k, c in enumerate(columns) if OWNER.search(c)), None)
+            if owner is None:
+                return FAIL, f"The assumptions table has no owner column (columns: {', '.join(columns)})."
+            rows = [_row(l) for l in lines[i + 2:] if l.strip().startswith("|")]
+            empty = [r[0] for r in rows if len(r) <= owner or r[owner] in ("", "-", "TBD")]
+            if empty:
+                return FAIL, "No owner for " + ", ".join(empty) + "."
+            return PASS, f"All {len(rows)} assumption(s) have an owner."
+    items = [l for l in lines if re.match(r"\s*(?:[-*]|\d+[.)])\s", l)]
+    if not items:
+        return WARN, "Assumptions aren't a table or a list, so owners can't be counted."
+    missing = [l for l in items if not OWNER.search(l)]
+    if missing:
+        return WARN, f"{len(missing)} of {len(items)} listed assumption(s) don't name an owner."
+    return PASS, f"All {len(items)} assumption(s) name an owner."
+
+
 def must_not_change(text: str) -> Optional[str]:
     """The first line saying a scheduled defrost that ends on time raises no alarm."""
     for line in text.splitlines():
@@ -383,9 +410,8 @@ def ch04(ch: Chapter) -> None:
         if body is None:
             ch.add(2, "heuristic", FAIL, "No assumptions heading.", files[:1])
         else:
-            ch.add(2, "heuristic", PASS if OWNER.search(body) else WARN,
-                   "The assumptions section names owners." if OWNER.search(body)
-                   else "The assumptions section doesn't name an owner for each assumption.", files[:1])
+            verdict, detail = assumption_owners(body)
+            ch.add(2, "heuristic", verdict, detail, files[:1])
     if ch.need(3, "heuristic", files, "BRD"):
         line = must_not_change(text)
         ch.add(3, "heuristic", PASS if line else FAIL,

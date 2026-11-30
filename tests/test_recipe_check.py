@@ -35,6 +35,18 @@ class TextRules(unittest.TestCase):
         self.assertEqual(rc.ac_ids("covers AC-001\u2013AC-003 and AC-7"), {"AC-001", "AC-002", "AC-003", "AC-7"})
         self.assertEqual(rc.ac_ids("AC-010 to AC-011, AC-020"), {"AC-010", "AC-011", "AC-020"})
 
+    def test_assumption_owners_come_from_an_owner_column_not_from_prose(self):
+        no_column = ("| ID | Assumption | Source |\n|---|---|---|\n"
+                     "| A-1 | Budget holds; this role has no clear owner yet | Panel |\n")
+        self.assertEqual(rc.assumption_owners(no_column)[0], rc.FAIL)
+        one_empty = ("| ID | Assumption | Owner |\n|---|---|---|\n"
+                     "| A-1 | Budget holds | Finance |\n| A-2 | Phased rollout | |\n")
+        verdict, detail = rc.assumption_owners(one_empty)
+        self.assertEqual(verdict, rc.FAIL)
+        self.assertIn("A-2", detail)
+        filled = "* A-1: budget holds. Owner: Finance\n* A-2: phased rollout. Owner: Executive sponsor\n"
+        self.assertEqual(rc.assumption_owners(filled)[0], rc.PASS)
+
 
 class EmptyRun(unittest.TestCase):
     """A folder where nobody has done anything: the negative control."""
