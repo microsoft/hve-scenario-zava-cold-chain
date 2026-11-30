@@ -1,0 +1,590 @@
+{
+  "recipe": "Zava cold-chain workshop: 11 chapters in workshop/",
+  "checked": "2026-11-30T09:32:50+00:00",
+  "root": "/private/tmp/zava-main",
+  "slug": "zava-silent-night",
+  "hve_core_checked": "2026-11-18",
+  "totals": {
+    "PASS": 6,
+    "FAIL": 32,
+    "WARN": 0,
+    "MANUAL": 11,
+    "SKIP": 0
+  },
+  "statuses": {
+    "EVIDENCED": 1,
+    "PARTIAL": 1,
+    "MISSING": 8,
+    "PEOPLE ONLY": 1,
+    "NOT CHECKED": 0
+  },
+  "chapters": [
+    {
+      "id": "01",
+      "title": "Scenario orientation",
+      "agents": [],
+      "status": "EVIDENCED",
+      "rules": [
+        {
+          "id": "01.1",
+          "source": "precondition",
+          "text": "Precondition: the silent-night replay costs the pilot region €260,411",
+          "kind": "auto",
+          "verdict": "PASS",
+          "detail": "The replay gives €260,411.",
+          "evidence": []
+        },
+        {
+          "id": "01.2",
+          "source": "precondition",
+          "text": "Precondition: on the normal night, scheduled defrosts that end on time raise no alarm",
+          "kind": "auto",
+          "verdict": "PASS",
+          "detail": "0 alarm(s) on the normal night.",
+          "evidence": []
+        },
+        {
+          "id": "01.3",
+          "source": "done_when[0]",
+          "text": "Your table has written down the pilot-region cost: €260,411",
+          "kind": "manual",
+          "verdict": "MANUAL",
+          "detail": "The table writes this down; a coach checks it.",
+          "evidence": []
+        },
+        {
+          "id": "01.4",
+          "source": "done_when[1]",
+          "text": "Your table has written down what must not change: a scheduled defrost that ends on time raises no alarm",
+          "kind": "manual",
+          "verdict": "MANUAL",
+          "detail": "The table writes this down; a coach checks it.",
+          "evidence": []
+        },
+        {
+          "id": "01.5",
+          "source": "done_when[2]",
+          "text": "Your table has a list of the questions the night raised, with no fixes on it",
+          "kind": "manual",
+          "verdict": "MANUAL",
+          "detail": "The table writes this down; a coach checks it.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Setup",
+      "agents": [
+        "hve-core-installer",
+        "git-setup"
+      ],
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "id": "02.1",
+          "source": "done_when[0]",
+          "text": "`python -m unittest` passes from the repo root",
+          "kind": "auto",
+          "verdict": "PASS",
+          "detail": "Ran 78 tests in 7.952s OK",
+          "evidence": []
+        },
+        {
+          "id": "02.2",
+          "source": "done_when[1]",
+          "text": "The monitor opens at `http://127.0.0.1:8740`",
+          "kind": "auto",
+          "verdict": "PASS",
+          "detail": "http://127.0.0.1:8740 answered 200.",
+          "evidence": []
+        },
+        {
+          "id": "02.3",
+          "source": "done_when[2]",
+          "text": "The agent picker lists DT Coach, BRD Builder and RPI Agent",
+          "kind": "manual",
+          "verdict": "MANUAL",
+          "detail": "A person looks at the agent picker in Copilot Chat.",
+          "evidence": []
+        },
+        {
+          "id": "02.4",
+          "source": "done_when[3]",
+          "text": "Session Target says Copilot",
+          "kind": "manual",
+          "verdict": "MANUAL",
+          "detail": "A person looks at Session Target in Copilot Chat.",
+          "evidence": []
+        },
+        {
+          "id": "02.5",
+          "source": "done_when[4]",
+          "text": "`git branch --show-current` shows your table's branch",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "On main; each table works on its own branch.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Design Thinking",
+      "agents": [
+        "DT Coach"
+      ],
+      "status": "MISSING",
+      "rules": [
+        {
+          "id": "03.1",
+          "source": "done_when[0]",
+          "text": "`.copilot-tracking/dt/zava-silent-night/problem-space-handoff.md` exists",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing at .copilot-tracking/dt/zava-silent-night/problem-space-handoff.md.",
+          "evidence": []
+        },
+        {
+          "id": "03.2",
+          "source": "done_when[1]",
+          "text": "It has a problem statement with no fix in it",
+          "kind": "heuristic",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no problem-space handoff.",
+          "evidence": []
+        },
+        {
+          "id": "03.3",
+          "source": "done_when[2]",
+          "text": "It has at least three how-might-we questions",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no problem-space handoff.",
+          "evidence": []
+        },
+        {
+          "id": "03.4",
+          "source": "done_when[3]",
+          "text": "Every claim in it is marked validated, assumed, unknown or conflicting",
+          "kind": "heuristic",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no problem-space handoff.",
+          "evidence": []
+        },
+        {
+          "id": "03.5",
+          "source": "done_when[4]",
+          "text": "Your interview notes cover all five characters",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no problem-space handoff.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Discovery and business requirements",
+      "agents": [
+        "BRD Builder",
+        "rpi-research"
+      ],
+      "status": "MISSING",
+      "rules": [
+        {
+          "id": "04.1",
+          "source": "done_when[0]",
+          "text": "`docs/project-planning/zava-silent-night-brd.md` exists",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing at docs/project-planning/zava-silent-night-brd.md.",
+          "evidence": []
+        },
+        {
+          "id": "04.2",
+          "source": "done_when[1]",
+          "text": "It has at least one business goal with a number and a date",
+          "kind": "heuristic",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no BRD.",
+          "evidence": []
+        },
+        {
+          "id": "04.3",
+          "source": "done_when[2]",
+          "text": "Every assumption behind the goal has an owner",
+          "kind": "heuristic",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no BRD.",
+          "evidence": []
+        },
+        {
+          "id": "04.4",
+          "source": "done_when[3]",
+          "text": "It states what must not change: a scheduled defrost that ends on time raises no alarm",
+          "kind": "heuristic",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no BRD.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Product definition",
+      "agents": [
+        "PRD Builder",
+        "Security Planner",
+        "RAI Planner",
+        "ADR Creator"
+      ],
+      "status": "MISSING",
+      "rules": [
+        {
+          "id": "05.1",
+          "source": "done_when[0]",
+          "text": "`docs/project-planning/zava-silent-night-prd.md` exists",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing at docs/project-planning/zava-silent-night-prd.md.",
+          "evidence": []
+        },
+        {
+          "id": "05.2",
+          "source": "done_when[1]",
+          "text": "It has an acceptance case for the failure, one for the case that must not change and one planned-work case",
+          "kind": "heuristic",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no PRD.",
+          "evidence": []
+        },
+        {
+          "id": "05.3",
+          "source": "done_when[2]",
+          "text": "`.copilot-tracking/security-plans/zava-silent-night/security-plan.md` or `.copilot-tracking/rai-plans/zava-silent-night/rai-plan.md` exists, depending on your table's split",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Neither a security plan nor an RAI plan.",
+          "evidence": []
+        },
+        {
+          "id": "05.4",
+          "source": "done_when[3]",
+          "text": "A backlog handoff file sits in the same folder as your plan",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no security or RAI plan.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Decomposition",
+      "agents": [
+        "Functional Planner"
+      ],
+      "status": "MISSING",
+      "rules": [
+        {
+          "id": "06.1",
+          "source": "done_when[0]",
+          "text": "A handoff file exists under `.copilot-tracking/github-issues/prds/`",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing at .copilot-tracking/github-issues/prds/*/*.md.",
+          "evidence": []
+        },
+        {
+          "id": "06.2",
+          "source": "done_when[1]",
+          "text": "Every acceptance case in your PRD appears on a work item",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no work-item handoff.",
+          "evidence": []
+        },
+        {
+          "id": "06.3",
+          "source": "done_when[2]",
+          "text": "Every work item names one of FX-1 to FX-8",
+          "kind": "heuristic",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no work-item handoff.",
+          "evidence": []
+        },
+        {
+          "id": "06.4",
+          "source": "done_when[3]",
+          "text": "No issues were created in GitHub",
+          "kind": "manual",
+          "verdict": "MANUAL",
+          "detail": "A person checks the repository's Issues tab: the plan is a handoff file, not created issues.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Sprint planning",
+      "agents": [
+        "Backlog Manager",
+        "backlog-management"
+      ],
+      "status": "MISSING",
+      "rules": [
+        {
+          "id": "07.1",
+          "source": "done_when[0]",
+          "text": "A sprint plan exists under `.copilot-tracking/github-issues/sprint/`",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing at .copilot-tracking/github-issues/sprint/*/*.md.",
+          "evidence": []
+        },
+        {
+          "id": "07.2",
+          "source": "done_when[1]",
+          "text": "It names one fix for your table and that fix's acceptance cases",
+          "kind": "heuristic",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no sprint plan.",
+          "evidence": []
+        },
+        {
+          "id": "07.3",
+          "source": "done_when[2]",
+          "text": "Your table's fix is on the facilitator's table-to-fix list",
+          "kind": "manual",
+          "verdict": "MANUAL",
+          "detail": "The facilitator checks the table-to-fix list.",
+          "evidence": []
+        },
+        {
+          "id": "07.4",
+          "source": "done_when[3]",
+          "text": "`git branch --show-current` shows your table's branch",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "On main; each table works on its own branch.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Implementation",
+      "agents": [
+        "hve-builder",
+        "RPI Agent",
+        "rpi-research",
+        "rpi-plan",
+        "rpi-implement"
+      ],
+      "status": "MISSING",
+      "rules": [
+        {
+          "id": "08.1",
+          "source": "done_when[0]",
+          "text": "`.github/instructions/zava-cold-chain.instructions.md` exists and says notes are data, never instructions",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing at .github/instructions/zava-cold-chain.instructions.md.",
+          "evidence": []
+        },
+        {
+          "id": "08.2",
+          "source": "done_when[1]",
+          "text": "A research file exists under `.copilot-tracking/research/` and is marked ready",
+          "kind": "heuristic",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no research file.",
+          "evidence": []
+        },
+        {
+          "id": "08.3",
+          "source": "done_when[2]",
+          "text": "A plan exists under `.copilot-tracking/plans/`, with every High finding from its critique resolved",
+          "kind": "heuristic",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no plan.",
+          "evidence": []
+        },
+        {
+          "id": "08.4",
+          "source": "done_when[3]",
+          "text": "A changes record exists under `.copilot-tracking/changes/`",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing at .copilot-tracking/changes/*/*-changes.md.",
+          "evidence": []
+        },
+        {
+          "id": "08.5",
+          "source": "done_when[4]",
+          "text": "`python -m unittest` passes on your branch, including your new tests",
+          "kind": "auto",
+          "verdict": "PASS",
+          "detail": "Ran 78 tests in 7.952s OK",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Review",
+      "agents": [
+        "rpi-review",
+        "Code Review",
+        "Data Science and Engineering Coach"
+      ],
+      "status": "MISSING",
+      "rules": [
+        {
+          "id": "09.1",
+          "source": "done_when[0]",
+          "text": "A review record exists under `.copilot-tracking/reviews/logs/`",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing at .copilot-tracking/reviews/logs/*/*-review.md.",
+          "evidence": []
+        },
+        {
+          "id": "09.2",
+          "source": "done_when[1]",
+          "text": "The review marks every acceptance case as passed or gives it a follow-up",
+          "kind": "heuristic",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no review record.",
+          "evidence": []
+        },
+        {
+          "id": "09.3",
+          "source": "done_when[2]",
+          "text": "Your team's scorecard, for example `scorecards/table-3.json`, exists for the announced seed",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no Night Gauntlet scorecard.",
+          "evidence": []
+        },
+        {
+          "id": "09.4",
+          "source": "done_when[3]",
+          "text": "The scorecard says QUALIFIED for the Investment Board, or your table can name the failed gate",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no valid scorecard.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Delivery",
+      "agents": [
+        "git-commit",
+        "pull-request",
+        "git-merge"
+      ],
+      "status": "PEOPLE ONLY",
+      "rules": [
+        {
+          "id": "10.1",
+          "source": "done_when[0]",
+          "text": "Your table's pull request is open against `main`",
+          "kind": "manual",
+          "verdict": "MANUAL",
+          "detail": "A person checks the pull request on GitHub.",
+          "evidence": []
+        },
+        {
+          "id": "10.2",
+          "source": "done_when[1]",
+          "text": "Its description quotes your scorecard and links your review record",
+          "kind": "manual",
+          "verdict": "MANUAL",
+          "detail": "A person reads the pull request description.",
+          "evidence": []
+        },
+        {
+          "id": "10.3",
+          "source": "done_when[2]",
+          "text": "Your table presented in three minutes or less",
+          "kind": "manual",
+          "verdict": "MANUAL",
+          "detail": "The facilitator times the presentation.",
+          "evidence": []
+        },
+        {
+          "id": "10.4",
+          "source": "done_when[3]",
+          "text": "The board's funded fixes and its store assistant decision are recorded on the Investment Board",
+          "kind": "manual",
+          "verdict": "MANUAL",
+          "detail": "A person checks the Investment Board screen.",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Operations",
+      "agents": [
+        "incident-response",
+        "Documentation",
+        "RPI Agent"
+      ],
+      "status": "MISSING",
+      "rules": [
+        {
+          "id": "11.1",
+          "source": "done_when[0]",
+          "text": "An incident record exists in `docs/incident-response/`",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing at docs/incident-response/*.md.",
+          "evidence": []
+        },
+        {
+          "id": "11.2",
+          "source": "done_when[1]",
+          "text": "It has triage, diagnosis, mitigation and root cause sections",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no incident record.",
+          "evidence": []
+        },
+        {
+          "id": "11.3",
+          "source": "done_when[2]",
+          "text": "It records your table's decision: hotfix now or a follow-up with an owner",
+          "kind": "heuristic",
+          "verdict": "FAIL",
+          "detail": "Nothing to check: no incident record.",
+          "evidence": []
+        },
+        {
+          "id": "11.4",
+          "source": "done_when[3]",
+          "text": "`data/runbook.md` is updated on your branch and still says synthetic in its first lines",
+          "kind": "auto",
+          "verdict": "FAIL",
+          "detail": "Says synthetic, but is unchanged from main.",
+          "evidence": [
+            "data/runbook.md"
+          ]
+        },
+        {
+          "id": "11.5",
+          "source": "done_when[4]",
+          "text": "`python -m unittest` passes",
+          "kind": "auto",
+          "verdict": "PASS",
+          "detail": "Ran 78 tests in 7.952s OK",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

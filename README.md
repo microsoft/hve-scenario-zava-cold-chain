@@ -119,6 +119,7 @@ Other commands:
 python -m zava_cold_chain nights                 # list the nights
 python -m zava_cold_chain replay silent-night    # run a whole night instantly and print a summary
 python -m unittest                               # run the tests
+python -m zava_cold_chain recipe-check           # grade a workshop run against every chapter's Done when list
 ```
 
 The Cold Chain Monitor dashboard has these screens. Select **Cold Chain Monitor** in the top bar, or **How to read the monitor**, for a guide to every number, colour and state.
@@ -204,6 +205,23 @@ python -m zava_cold_chain gauntlet --seed <seed> --team "Table 3" --fixes FX-1,F
 It writes `scorecards/table-3.json` (named after the team) and prints the scorecard. Other options: `--hidden` sets how many hidden nights to generate (default 5), `--out` writes the scorecard somewhere else, and `--seed` defaults to `2026` if the trainer hasn't given one.
 
 The trainer scores the untouched code once with `--baseline`, copies every table's scorecard into the `scorecards/` folder, and runs `python -m zava_cold_chain serve` to show the leaderboard (use `--scorecards <folder>` for a different folder). Scorecards are ignored by git.
+
+## Validate a run
+
+`recipe-check` grades a run of the workshop, a table's branch or the recorded reference run, against every chapter's **Done when** list. It reads the paths and Done when lines from `workshop/`, looks for the files each chapter's HVE Core agent should have written, runs `python -m unittest` and the silent-night replay in the run's own code, and reads the Night Gauntlet scorecard.
+
+```bash
+# a table's branch, from the repository folder
+python -m zava_cold_chain recipe-check --seed 2026 --url http://127.0.0.1:8740
+
+# the recorded reference run
+python -m zava_cold_chain recipe-check --root workshop/reference-run --slug cold-chain-production-readiness \
+  --scorecard workshop/reference-run/.copilot-tracking/hve-lifecycle/2026-11-15/gauntlet-after.json --seed 2026
+```
+
+Each rule is PASS, FAIL, WARN (a prose heuristic couldn't decide), MANUAL (only a person can confirm it) or SKIP (it doesn't apply, for example no code under `--root`). MANUAL and WARN never count as PASS. Each chapter is Evidenced, Partial, Missing, People only or Not checked. The command prints a summary, writes `recipe-check/report.json` and `recipe-check/report.md` (use `--out` for another folder, `--chapter 05` for one chapter, `--no-tests` to skip the tests), and exits 1 if any rule failed.
+
+[docs/recipe-validation/index.html](docs/recipe-validation/index.html) is a deck that explains the scenario, the Journey, how the agents hand work to each other and what the check found. Open it in any browser; the arrow keys change slides and N shows speaker notes. The reports it quotes are in [docs/recipe-validation/evidence/](docs/recipe-validation/evidence/). Like the reference run, they give away part of the answer.
 
 ## API
 
