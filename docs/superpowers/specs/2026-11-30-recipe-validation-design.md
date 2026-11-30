@@ -129,16 +129,19 @@ The deck quotes the numbers these two runs print, with the date and the commands
 
 ## Deck
 
-`docs/recipe-validation/index.html` is a single offline file with no external assets. It uses the dashboard's look (colours and type from `zava_cold_chain/web/tokens.css`), keyboard navigation (arrow keys, Page Up and Page Down) and speaker notes (N). It has about eight slides:
+`docs/recipe-validation/index.html` is a single offline file with no external assets. It uses the dashboard's look (colours and type from `zava_cold_chain/web/tokens.css`), keyboard navigation (arrow keys, Page Up and Page Down) and speaker notes (N). Someone who has never seen the repository should understand it without a presenter. It has 11 slides:
 
-1. Title: how we validate the cold-chain recipe.
-2. The recipe: 11 chapters, their agents and artifacts.
-3. Before, during, after: what each stage checks, and that the AI's own report isn't the evidence.
-4. How the checker works: rule kinds and verdicts.
-5. Negative control results.
-6. Reference-run results per chapter.
-7. What still needs a person.
-8. How to run it, gaps and next steps (live agent runs for chapters 06, 07, 10 and 11; Vally later).
+1. **Title**: how we validate the cold-chain recipe, with the five questions the deck answers.
+2. **The use case**: Zava's five pilot stores, the Cold Chain Monitor, the case simulator and the store assistant. On the Silent Night, 15 freezers went warm and none alarmed. It cost €260,411 in the pilot region, or about €20.8M across 400 stores, while every control "did its job".
+3. **What we're trying to solve**: the outcome ("Cut the Cost of a Silent Night without breaking routine operations"), how it's measured (euros protected on hidden Night Gauntlet nights against the trainer's baseline, €768,013 at seed 2026), what must not change, and the fixes FX-1 to FX-8 tables choose from. All figures come from `journey.json` and `data/`.
+4. **The Journey page**: what `/journey` is and how people use it. It covers the landing page, the Overview, the navigator with **View as** (Attendee, Coach, Facilitator), Day pages and the three-day and one-day tracks. It also shows the anatomy of a chapter page (Your task, Copy prompt, You'll produce turning to "Found on this computer", Done when, Next) and the Artifacts map. It is drawn as an annotated schematic.
+5. **How the HVE Core agents navigate**: one row per chapter, showing the agent or skill, what it reads, what it writes and where it hands off. Built from `journey.json` `artifacts[].reads` and each chapter's `tools` and `handoff`, so the chain DT Coach → BRD Builder → PRD Builder, Security and RAI Planners → Functional Planner → Backlog Manager → hve-builder and RPI → rpi-review and Gauntlet → pull request → incident response is visible.
+6. **Before, during, after**: what each stage checks, and why the AI's own report isn't the evidence.
+7. **How the checker works**: rule kinds, verdicts and chapter statuses.
+8. **Negative control results**.
+9. **Reference-run results per chapter**.
+10. **What still needs a person**.
+11. **How to run it, gaps and next steps**: live agent runs for chapters 06, 07, 10 and 11; Vally later.
 
 ## Tests
 
