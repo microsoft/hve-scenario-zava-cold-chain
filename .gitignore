@@ -439,3 +439,6 @@ venv/
 
 # Night Gauntlet scorecards written during a workshop
 scorecards/
+
+# Recipe check reports
+recipe-check/
