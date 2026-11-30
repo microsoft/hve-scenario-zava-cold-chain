@@ -61,6 +61,7 @@ Chapter status:
 * **EVIDENCED**: every auto and heuristic rule is PASS or SKIP, and at least one is PASS.
 * **PARTIAL**: anything else with at least one automatic rule.
 * **PEOPLE ONLY**: the chapter has no automatic rules (chapter 10).
+* **NOT CHECKED**: every automatic rule was skipped, for example chapter 01 in a folder with no code. Added while planning: calling these PARTIAL would mislead.
 
 MANUAL rules are listed under every status so nobody mistakes EVIDENCED for "done".
 
@@ -84,7 +85,7 @@ MANUAL rules are listed under every status so nobody mistakes EVIDENCED for "don
 | 03 | Files under `.copilot-tracking/dt/<slug>/` name all five characters from `docs/facilitator.md` | auto |
 | 04 | `docs/project-planning/<slug>-brd.md` exists | auto, main artifact |
 | 04 | A goal line or goal section has a number and a date (year, quarter, month or "within N months") | heuristic |
-| 04 | An assumptions section exists and mentions an owner | heuristic |
+| 04 | An assumptions table has an owner column with every row filled, or every listed assumption names an owner. A table without an owner column FAILs; mentioning "owner" in prose isn't enough | heuristic |
 | 04 | A line names a scheduled defrost that ends on time and says it raises no alarm | heuristic |
 | 05 | `docs/project-planning/<slug>-prd.md` exists | auto, main artifact |
 | 05 | Acceptance cases cover the failure, the must-not-change case and planned work | heuristic |
