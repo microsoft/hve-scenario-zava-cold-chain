@@ -370,6 +370,7 @@ body.landing main { margin-left: 0; }
 .cost.in { opacity: 1; transform: none; }
 .cost b { font: 700 clamp(34px, 4.6vw, 60px)/1 var(--serif); color: var(--hot); letter-spacing: -.02em; }
 .cost .chain { display: block; color: var(--night-dim); font-size: 13.5px; margin-top: 4px; }
+.cost .split { max-width: 40ch; margin-left: auto; }
 .scrollcue { margin-top: 28px; background: none; border: 1px solid rgba(232, 238, 243, .3); color: var(--night-ink); border-radius: 999px; padding: 8px 18px; cursor: pointer; font-size: 14px; }
 .scrollcue:hover { border-color: var(--night-ink); }
 .scrollcue::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 10px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
@@ -377,6 +378,9 @@ body.landing main { margin-left: 0; }
 .lsec { max-width: 1180px; margin: 0 auto; padding: clamp(72px, 10vw, 128px) clamp(20px, 5vw, 64px) 0; }
 .lsec h2 { font: 700 clamp(28px, 3.6vw, 44px)/1.12 var(--serif); color: var(--ink); letter-spacing: -.015em; margin: 0 0 14px; max-width: 22ch; }
 .lintro { color: var(--slate); font-size: 17px; margin: 0 0 36px; }
+.problem .pline { font: 600 clamp(20px, 2.4vw, 28px)/1.35 var(--serif); color: var(--ink); max-width: 40ch; margin: 0 0 14px; }
+.problem h3 { font: 650 19px/1.3 var(--sans); color: var(--ink); margin: 0 0 8px; }
+.problem .lintro { max-width: 70ch; }
 .brace { display: grid; grid-template-columns: auto 1fr; gap: 0 28px; margin-top: 36px; }
 .bl { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; color: var(--accent); font-weight: 650; font-size: 14px; letter-spacing: .04em; border-left: 2px solid var(--accent); padding: 0 12px 0 0; }
 .lines { list-style: none; padding: 0; margin: 0; }
@@ -421,6 +425,7 @@ body.landing main { margin-left: 0; }
   .lhead { padding: 16px 18px; }
   .night-in { padding-top: 72px; }
   .cost { margin-left: 0; text-align: left; flex-basis: 100%; }
+  .cost .split { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .reveal, .cost { opacity: 1 !important; transform: none !important; } .bl.reveal { transform: rotate(180deg) !important; } }
 @media print { .night { background: none; color: inherit; min-height: 0; } .reveal, .cost { opacity: 1; transform: none; } .scrollcue, .lhead { display: none; } }
