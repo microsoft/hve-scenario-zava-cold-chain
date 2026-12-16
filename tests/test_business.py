@@ -55,6 +55,13 @@ class CostOfASilentNight(SQLiteTestCase):
         self.assertEqual(f11["found_by"], "staff at opening")
         self.assertIn("ZF-104/F-11", cost["undetected_cases"])
 
+    def test_silent_night_splits_into_direct_loss_and_recall_risk(self):
+        cost = business.night_cost(run_night("silent-night"))
+        trust = next(c["eur"] for c in cost["components"] if c["key"] == "trust")
+        self.assertEqual(cost["risk_eur"], trust)
+        self.assertAlmostEqual(cost["direct_eur"] + cost["risk_eur"], cost["total_eur"], places=2)
+        self.assertEqual((round(cost["direct_eur"]), round(cost["risk_eur"])), (35411, 225000))
+
     def test_assumptions_scale_the_chain_projection_and_are_clamped(self):
         w = run_night("mass-defrost")
         base = business.night_cost(w)
