@@ -158,8 +158,10 @@ def night_cost(world, overrides: Optional[dict] = None) -> dict:
     for c in components:
         c["eur"] = round(c["eur"], 2)
     total = round(sum(c["eur"] for c in components), 2)
+    risk = next(c["eur"] for c in components if c["key"] == "trust")
     worst = max((d["minutes_to_detect"] for d in detection), default=None)
-    return {"time": clock(world.t), "night": world.night, "done": world.t >= END, "total_eur": total, "components": components,
+    return {"time": clock(world.t), "night": world.night, "done": world.t >= END, "total_eur": total,
+            "direct_eur": round(total - risk, 2), "risk_eur": risk, "components": components,
             "cases": sorted(cases, key=lambda c: -c["minutes_above_limit"]), "detection": detection,
             "worst_minutes_to_detect": worst, "found_by_alarm": sum(1 for d in detection if d["found_by"] == "alarm"),
             "affected_cases": len(detection), "undetected_cases": undetected, "false_safe": false_safe,

@@ -2,6 +2,22 @@
 
 Prioritized recommendations from [UI_UX_AUDIT.md](UI_UX_AUDIT.md), with what was changed on `main` and what was deliberately left. Before and after screenshots were taken at 1440, 768 and 390 px during the audit and aren't kept in the repository.
 
+## Workshop dry-run fixes (December 2026)
+
+What trainers found confusing on a first run of the scenario, and what changed.
+
+| Feedback | What changed | Files |
+|---|---|---|
+| The framing was hard to follow: talking points or instructions? | README step 2 is now a six-line facilitator script; the facilitator guide has an opening talk track; the landing page states the business problem in one line and explains why the monitor is so big | `README.md`, `docs/facilitator.md`, `workshop/journey.json`, `workshop/chapters/01-scenario.json` |
+| "Not one raised an alarm", "the chillers did alarm" and "Every alarm that fired was answered" contradicted each other | One precise claim everywhere: six alarms fired, a freezer door at 23:45 and five chillers at 01:55, and none was for the 15 freezers that failed | `workshop/journey.json`, chapters 01 and 03, `README.md`, `docs/exercises.md`, `zava_cold_chain/web/app.js` |
+| The landing page's "Freezer alarms 0" was hardcoded | Two counters, all alarms and alarms for freezer F-12, tick with the replay's own alarm list; a test pins the list, the trace and the cost to the simulator | `zava_cold_chain/web/journey.js`, `tests/test_journey.py` |
+| The cost was said as $260,000, €360,000, €260,411 and about €21 million | One figure, €260,411 (about €20.8M chain-wide), shown as about €35,000 direct loss and €225,000 recall risk; a test rejects the other forms | `zava_cold_chain/business.py`, `tests/test_repo_hygiene.py` |
+| The dashboard felt over-built for the problem | Framed as part of the lesson: decide what the night cover needs to see, and leave out the rest | `workshop/journey.json`, `docs/facilitator.md` |
+| Setup failed with no guidance: `python` not found, wrong folder, HVE Core opened instead of the scenario | `python3 -m zava_cold_chain check`, with a fix for each failure; the clone URL; `python3` first; stuck entries for each failure seen | `zava_cold_chain/setup_check.py`, `README.md`, `workshop/chapters/02-setup.json` |
+| Who plays the interview characters, the coach or DT Coach? | The person at the table plays them; the DT Coach agent guides the method | chapters 02 and 03, `README.md`, `docs/facilitator.md` |
+
+Not yet updated: the recipe validation deck and evidence in `docs/recipe-validation/` still use the earlier wording.
+
 ## Done
 
 | ID | Change | Files | Evidence |

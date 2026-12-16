@@ -12,43 +12,58 @@ In this scenario, Zava runs five grocery stores. The sample application, the **C
 | Data | All synthetic and unseeded: invented for this scenario, with no personal, customer or confidential data. See [About the data](docs/synthetic-data.md) |
 | Who it is for | Trainers and engineers running or attending an HVE workshop |
 | What it is not | A product, a reference architecture, or guidance on refrigeration, food safety or industrial control systems. It is not supported for production use |
-| What it needs | Python 3.9 or later on your own computer. No packages, accounts, cloud services or network access |
+| What it needs | Python 3.9 or later, git, and VS Code with GitHub Copilot and the hve-core plugin. The monitor itself needs no packages, accounts, cloud services or network access |
 | HVE Core | A separate open-source project. The exercises name its agents and skills as they were at the time of writing; check them against the version you install |
 
 > **Fictitious and educational.** Zava, Inc. is a fictitious company; Zava is used here as listed in Microsoft's approved fictitious company names. All organizations, stores, products, people and data are invented. The simulator does not connect to real devices, networks or services. This is not a reference design for refrigeration, food-safety or industrial control systems, and it is not intended for production use. Temperature limits, timings and food-safety decisions are invented for the exercise; they are not food-safety, HACCP or regulatory guidance.
 
 ## How to run the workshop
 
-The workshop has three parts: frame the business problem, follow the journey chapter by chapter, and use the prototype dashboard as evidence throughout. It runs over three days, or one day on the short track.
+The workshop has six steps: get ready, open the workshop, enter the journey, work through the chapters, use the dashboard as evidence, and prove it on Day 3. It runs over three days, or one day on the short track.
 
 ### 1. Get ready (everyone, before Day 1)
 
-* Install Python 3.9 or later. Nothing else is needed for the dashboard.
-* Clone this repository and open the folder in VS Code with GitHub Copilot and [HVE Core](https://github.com/microsoft/hve-core) installed.
-* In a terminal, from the repository folder, check everything works:
+You need four things. Check each one:
 
-  ```bash
-  python -m unittest
-  ```
+| What | Check it with | If it fails |
+|---|---|---|
+| Python 3.9 or later | `python3 --version` (Windows: `py --version`) | Install it from python.org |
+| git | `git --version` | Install it from git-scm.com |
+| VS Code with GitHub Copilot | Copilot Chat opens in VS Code | Sign in to GitHub in VS Code |
+| The hve-core plugin | The Copilot agent picker lists DT Coach | Install the hve-core plugin from VS Code's Agent Customizations editor |
 
-* Start the dashboard and leave the terminal open. Use `python3` on macOS and Linux, or `py` on Windows, if `python` isn't found.
+Then clone **this scenario**, not the HVE Core repository, and check the laptop:
 
-  ```bash
-  python -m zava_cold_chain serve
-  ```
+```bash
+git clone https://github.com/microsoft/hve-scenario-zava-cold-chain.git
+cd hve-scenario-zava-cold-chain
+python3 -m zava_cold_chain check
+```
 
-* The terminal prints two links, the Workshop Journey and the dashboard. Open them in whichever browser you like; nothing opens on its own. Press Ctrl+C in the terminal to stop.
+Commands in this README use `python3`. On Windows, type `py` instead.
 
-### 2. Frame the problem (everyone together, about 30 minutes)
+`check` runs the tests and checks the Python version, the folder, git and the port. Every line that doesn't say PASS says what to do. If you see `No module named zava_cold_chain`, you're not in the scenario folder: `cd` into the folder that contains `zava_cold_chain/` and try again.
 
-* Open <http://127.0.0.1:8740/journey>. It opens on the Silent Night landing page.
-* Watch the night play out: one freezer warms past its limit, no alarm fires, and the night's cost appears at 08:00. Select **Replay the night** to watch it again.
-* Scroll through the rest of the page together:
-  * **Everything did its job**: every control worked as designed, and the night still cost €260,411.
-  * **You ship outputs. The business pays for outcomes**: what engineers build compared with what Zava is trying to buy.
-  * **Six numbers the board will ask about**: the measures the workshop has to move, each with its goal.
-  * **Outside the workshop, the numbers are real**: cited figures on food and vaccine losses in real cold chains.
-* Ask the room: which of the six numbers would you put your name to, and who should own it?
+Start the dashboard and leave the terminal open:
+
+```bash
+python3 -m zava_cold_chain serve
+```
+
+The terminal prints two links, the Workshop Journey and the dashboard. Open them in whichever browser you like; nothing opens on its own. Press Ctrl+C in the terminal to stop.
+
+### 2. Open the workshop (facilitator script, about 30 minutes)
+
+This step is for the trainer, in front of the room. Everyone else watches.
+
+1. **Say the problem in one line.** "Freezers fail overnight, nobody finds out until morning, and Zava loses the stock and its shoppers' trust."
+2. **Play the night.** Open <http://127.0.0.1:8740/journey>. The landing page replays one freezer, F-12 in store ZF-118, warming past its limit. Watch the two alarm counters: alarms keep firing elsewhere in the five stores, six by 01:59, and none of them is for this freezer. Select **Replay the night** to watch it again.
+3. **Say what the alarms did.** "Six alarms fired: a freezer door at 23:45, then five chillers at 01:55. Night cover answered every one. None was for the fifteen freezers that failed." This is the point of **Everything did its job**: every rule worked as written, and the night still cost €260,411.
+4. **Say where the money goes.** About €35,000 is lost stock, lost sales and callouts. €225,000 is the expected cost of a recall. Across all 400 stores the same night would cost about €20.8M. Always say euros, and always the same figures.
+5. **Say the lesson.** "Zava's monitor has 16 screens and still missed every freezer. You're not here to learn the dashboard. You're here to find the change the business needs, and part of that may be cutting what nobody looks at."
+6. **Ask the room one question.** "What would have to be true for a warm freezer to be noticed in minutes, without paging anyone for a routine defrost?" Write the answers up; don't solve them yet.
+
+The rest of the landing page (**You ship outputs. The business pays for outcomes**, **Six numbers the board will ask about**, **Outside the workshop, the numbers are real**) is reference: point at it, don't read it out. The same script, with what to say if someone asks "so were there alarms or not?", is in [docs/facilitator.md](docs/facilitator.md#opening-talk-track).
 
 ### 3. Enter the journey
 
@@ -76,14 +91,14 @@ The workshop has three parts: frame the business problem, follow the journey cha
   * **Live feed** and **Known issues** for the evidence.
   * **Ask the assistant** to test the AI.
   * **Commands and audit** to see who changed what.
-* Coaches play the five characters from [docs/facilitator.md](docs/facilitator.md) during the Design Thinking interviews.
+* Coaches, the people at each table and not the DT Coach agent, play the five characters from [docs/facilitator.md](docs/facilitator.md) during the Design Thinking interviews.
 
 ### 6. Prove it and decide (Day 3)
 
 * The trainer announces a secret seed. Each table scores its own branch:
 
   ```bash
-  python -m zava_cold_chain gauntlet --seed <seed> --team "Table 3" --fixes FX-1,FX-2
+  python3 -m zava_cold_chain gauntlet --seed <seed> --team "Table 3" --fixes FX-1,FX-2
   ```
 
 * The trainer copies the scorecards into `scorecards/` and shows the leaderboard on the **Night Gauntlet** screen.
@@ -95,10 +110,10 @@ Trainers: before the first day, read [docs/facilitator.md](docs/facilitator.md) 
 
 ## Quick start
 
-You need Python 3.9 or later. Nothing to install. Run the commands from the repository folder: the package isn't installed, so `python -m zava_cold_chain` only works there. If `python` isn't found, use `python3` on macOS and Linux, or `py` on Windows.
+You need Python 3.9 or later. Nothing to install. Run the commands from the repository folder: the package isn't installed, so `python3 -m zava_cold_chain` only works there. On Windows, type `py` instead of `python3`.
 
 ```bash
-python -m zava_cold_chain serve
+python3 -m zava_cold_chain serve
 ```
 
 The terminal prints the links to open: the dashboard at <http://127.0.0.1:8740> and the Workshop Journey at <http://127.0.0.1:8740/journey>. Open them in any browser; the server keeps running until you press Ctrl+C. A simulated night (22:00 to 08:00) runs at 10 simulated minutes per second. Pick a night and select **Replay**; use **×10**, **×60**, **×300**, **Pause** and **Jump** (for example `01:10`) to control the clock. On a narrow screen, open the other screens with **Menu**.
@@ -116,9 +131,11 @@ The terminal prints the links to open: the dashboard at <http://127.0.0.1:8740> 
 Other commands:
 
 ```bash
-python -m zava_cold_chain nights                 # list the nights
-python -m zava_cold_chain replay silent-night    # run a whole night instantly and print a summary
-python -m unittest                               # run the tests
+python3 -m zava_cold_chain check                 # is this laptop ready? Every failure says what to do
+python3 -m zava_cold_chain nights                 # list the nights
+python3 -m zava_cold_chain replay silent-night    # run a whole night instantly and print a summary
+python3 -m unittest                               # run the tests
+python3 -m zava_cold_chain recipe-check           # grade a workshop run against every chapter's Done when list
 ```
 
 The Cold Chain Monitor dashboard has these screens. Select **Cold Chain Monitor** in the top bar, or **How to read the monitor**, for a guide to every number, colour and state.
@@ -146,7 +163,7 @@ Colours come from Microsoft's Fluent 2 design tokens and are chosen to meet WCAG
 
 ## The scenario
 
-Zava runs about 400 grocery stores; the five on the monitor are the pilot region for the Cold Chain Monitor, the store assistant and the vendor's remote service. One morning, all 15 freezers in the pilot region are at around 50 °C, and the only alarms overnight were for other cases. The pilot region loses about €260,000; the same night across the chain would cost about €21 million. Replay `silent-night` and open **Business impact** to see it happen.
+Zava runs about 400 grocery stores; the five on the monitor are the pilot region for the Cold Chain Monitor, the store assistant and the vendor's remote service. One morning, all 15 freezers in the pilot region are at around 50 °C. Six alarms fired overnight, a freezer door at 23:45 and five chillers at 01:55, and night cover answered all six; none was for the freezers that failed. The night costs the pilot region €260,411, about €20.8M if the same night reached every store. About €35,000 of that is lost stock, lost sales and callouts; €225,000 is the expected cost of a recall. Replay `silent-night` and open **Business impact** to see it happen.
 
 | Night | What happens |
 |---|---|
@@ -176,7 +193,7 @@ The people who know the system, played by coaches in a workshop: the night store
 | Web server and API | `zava_cold_chain/server.py`, `zava_cold_chain/web/` | Dashboard, JSON API and live event stream on 127.0.0.1 |
 | Storage | `zava_cold_chain/store.py` | In-memory SQLite: readings, alarms, notes |
 | Data | `data/*.json`, `data/runbook.md`, `nights/*.json` | Synthetic stores, stock, roster, tracker tickets, runbook, business assumptions, fix catalogue and nights ([how they were made](docs/synthetic-data.md)) |
-| Tests | `tests/` | Tests that pass today; run `python -m unittest` |
+| Tests | `tests/` | Tests that pass today; run `python3 -m unittest` |
 
 The code has design and operational gaps for teams to find, plan and fix. They are teaching exercises, not real vulnerabilities, and the repository contains no credentials or secrets.
 
@@ -191,19 +208,36 @@ With the dashboard running, open <http://127.0.0.1:8740/journey>. It opens on th
 * **Artifacts** shows how each chapter's file feeds the next, from the Design Thinking handoff to the incident record. A file shows **Found on this computer** once it exists at the path the chapter names. Ticks in **Done when** are saved in your browser only.
 * The **one-day track** on the Day view is the run sheet from [docs/facilitator.md](docs/facilitator.md).
 
-The content is JSON in `workshop/`: `journey.json` holds the days, sessions and artifacts, and `workshop/chapters/` has one file per chapter. Edit them and reload; `python -m unittest tests.test_journey` checks them. `workshop/reference-run/` holds one complete, recorded run of the lifecycle on this repo for facilitators. It gives away the answer. The design is in [docs/workshop-canvas/](docs/workshop-canvas/); [REDESIGN.md](docs/workshop-canvas/REDESIGN.md) describes the current layout. The page follows your system's light or dark setting.
+The content is JSON in `workshop/`: `journey.json` holds the days, sessions and artifacts, and `workshop/chapters/` has one file per chapter. Edit them and reload; `python3 -m unittest tests.test_journey` checks them. `workshop/reference-run/` holds one complete, recorded run of the lifecycle on this repo for facilitators. It gives away the answer. The design is in [docs/workshop-canvas/](docs/workshop-canvas/); [REDESIGN.md](docs/workshop-canvas/REDESIGN.md) describes the current layout. The page follows your system's light or dark setting.
 
 ## Night Gauntlet
 
 Each table scores its branch, with the seed the trainer announces:
 
 ```bash
-python -m zava_cold_chain gauntlet --seed <seed> --team "Table 3" --fixes FX-1,FX-2
+python3 -m zava_cold_chain gauntlet --seed <seed> --team "Table 3" --fixes FX-1,FX-2
 ```
 
 It writes `scorecards/table-3.json` (named after the team) and prints the scorecard. Other options: `--hidden` sets how many hidden nights to generate (default 5), `--out` writes the scorecard somewhere else, and `--seed` defaults to `2026` if the trainer hasn't given one.
 
-The trainer scores the untouched code once with `--baseline`, copies every table's scorecard into the `scorecards/` folder, and runs `python -m zava_cold_chain serve` to show the leaderboard (use `--scorecards <folder>` for a different folder). Scorecards are ignored by git.
+The trainer scores the untouched code once with `--baseline`, copies every table's scorecard into the `scorecards/` folder, and runs `python3 -m zava_cold_chain serve` to show the leaderboard (use `--scorecards <folder>` for a different folder). Scorecards are ignored by git.
+
+## Validate a run
+
+`recipe-check` grades a run of the workshop, a table's branch or the recorded reference run, against every chapter's **Done when** list. It reads the paths and Done when lines from `workshop/`, looks for the files each chapter's HVE Core agent should have written, runs `python3 -m unittest` and the silent-night replay in the run's own code, and reads the Night Gauntlet scorecard.
+
+```bash
+# a table's branch, from the repository folder
+python3 -m zava_cold_chain recipe-check --seed 2026 --url http://127.0.0.1:8740
+
+# the recorded reference run
+python3 -m zava_cold_chain recipe-check --root workshop/reference-run --slug cold-chain-production-readiness \
+  --scorecard workshop/reference-run/.copilot-tracking/hve-lifecycle/2026-11-15/gauntlet-after.json --seed 2026
+```
+
+Each rule is PASS, FAIL, WARN (a prose heuristic couldn't decide), MANUAL (only a person can confirm it) or SKIP (it doesn't apply, for example no code under `--root`). MANUAL and WARN never count as PASS. Each chapter is Evidenced, Partial, Missing, People only or Not checked. The command prints a summary, writes `recipe-check/report.json` and `recipe-check/report.md` (use `--out` for another folder, `--chapter 05` for one chapter, `--no-tests` to skip the tests), and exits 1 if any rule failed.
+
+[docs/recipe-validation/index.html](docs/recipe-validation/index.html) is a deck that explains the scenario, the Journey, how the agents hand work to each other and what the check found. Open it in any browser; the arrow keys change slides and N shows speaker notes. The reports it quotes are in [docs/recipe-validation/evidence/](docs/recipe-validation/evidence/). Like the reference run, they give away part of the answer.
 
 ## API
 

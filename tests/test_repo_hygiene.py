@@ -8,6 +8,7 @@ or hide instructions from reviewers.
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -61,6 +62,21 @@ class SyntheticDataLabels(unittest.TestCase):
 
     def test_data_statement_exists(self):
         self.assertTrue((ROOT / "docs" / "synthetic-data.md").is_file())
+
+
+class MoneyFigures(unittest.TestCase):
+    """One way to say each figure, so nobody improvises $260,000 or €360,000 in front of a room."""
+
+    BANNED = [r"\$\s?\d", r"€\s?260,000", r"€\s?21 million", r"€\s?360", r"€\s?260k"]
+
+    def test_scenario_text_uses_the_canonical_figures(self):
+        files = [ROOT / "README.md", ROOT / "docs" / "facilitator.md", ROOT / "docs" / "exercises.md",
+                 ROOT / "workshop" / "journey.json", *sorted((ROOT / "workshop" / "chapters").glob("*.json"))]
+        for path in files:
+            text = path.read_text(encoding="utf-8")
+            for pattern in self.BANNED:
+                with self.subTest(file=path.name, pattern=pattern):
+                    self.assertIsNone(re.search(pattern, text), "Say €260,411 for the pilot region and about €20.8M chain-wide")
 
 
 if __name__ == "__main__":

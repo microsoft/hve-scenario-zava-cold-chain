@@ -2,18 +2,18 @@
 
 This is guidance, not a script. Use it to run a one-day HVE workshop with [HVE Core](https://github.com/microsoft/hve-core) on a problem too big for one fix. The three-day version is in the Workshop Journey: start the dashboard and open <http://127.0.0.1:8740/journey>. Agent and skill names follow HVE Core at the time of writing; check them against the version you install. Trainers: the run sheet, character cards and case file are in [facilitator.md](facilitator.md).
 
-Before you start: open a new GitHub Copilot chat and check that the **Session Target** button below the chat input says **Copilot**. Run `python -m unittest` and confirm the baseline passes.
+Before you start: open a new GitHub Copilot chat and check that the **Session Target** button below the chat input says **Copilot**. Run `python3 -m zava_cold_chain check` from the scenario folder and fix anything it marks FAIL. On Windows, type `py` instead of `python3` in every command here.
 
 ## The business outcome
 
 Zava runs about 400 grocery stores. Five of them are the pilot region for three things the board wants to roll out everywhere: the Cold Chain Monitor, the store assistant and the refrigeration vendor's remote service.
 
-One morning every freezer in the pilot region is warm, staff find it at opening, and the alarm log shows only alarms for other cases. Replay `silent-night` and open **Business impact**:
+One morning every freezer in the pilot region is warm, staff find it at opening, and the alarm log shows six alarms, none for the freezers that failed. Replay `silent-night` and open **Business impact**:
 
 | Measure | Silent Night, today's code |
 |---|---|
-| Cost of the night, pilot region | about €260,000 |
-| The same night across all 400 stores | about €21 million |
+| Cost of the night, pilot region | €260,411 (about €35,000 direct loss, €225,000 recall risk) |
+| The same night across all 400 stores | about €20.8M |
 | Warm cases found by an alarm | 5 of 20 |
 | Slowest to find out | 5 h 46 min |
 | Reassuring answers from the store assistant about warm stock | 20 |
@@ -40,7 +40,7 @@ Fixing one in isolation can make another worse. Remove the defrost exemption and
 |---|---|
 | Project name | `zava-cold-chain` |
 | The system | A store cold-chain monitor with alarm rules, fleet commands, a vendor link and an assistant for store staff |
-| The problem | Every freezer in five stores warmed up overnight; the only alarms were for other cases |
+| The problem | Every freezer in five stores warmed up overnight; six alarms fired, none for the freezers |
 | The outcome | A lower Cost of a Silent Night across the Gauntlet, chain-wide |
 | Who it hurts | Shoppers, store staff and the brand |
 | People to interview | Night store manager, refrigeration technician, food-safety officer, regional IT, vendor support |
@@ -69,7 +69,7 @@ The workshop has 11 chapters. Nine are HVE Core's lifecycle stages; chapter 01 s
 | Chapter | Start with | What to do here |
 |---|---|---|
 | 01 Scenario orientation | Open **Business impact** | Replay `silent-night` and watch the Cost of a Silent Night climb |
-| 02 Setup | Before the day | Run `python -m unittest`, install HVE Core and check **Session Target** says **Copilot** |
+| 02 Setup | Before the day | Run `python3 -m zava_cold_chain check`, install HVE Core and check **Session Target** says **Copilot** |
 | 03 Design Thinking | Pick **DT Coach** | Executives and engineers together. Interview the people above (coaches play them). Find the problem, not the fix. Notice that every person trusted a control someone else owned |
 | 04 Discovery and business requirements | Pick **BRD Builder** | Agree the outcome and its measure in euros, using the assumptions on **Business impact**. Who owns those assumptions? |
 | 05 Product definition | Pick **PRD Builder**, then **Security Planner** or **RAI Planner** | Each table writes acceptance cases for its fix, including a failure case, the case that must not change and one planned-work case that must still go through. Then threat-model the command API, the fleet command, the shared vendor account, the vendor portal's notes and the missing sign-in, or assess the store assistant: when may it say "safe"? Who decides what is thrown away? Should it go to 400 stores? |
@@ -102,7 +102,7 @@ FX-7 (named vendor accounts) and FX-8 (owners and a current pager list) are poli
 On your table's branch, with the seed the trainer gives you:
 
 ```bash
-python -m zava_cold_chain gauntlet --seed <seed> --team "Table 3" --fixes FX-1,FX-2
+python3 -m zava_cold_chain gauntlet --seed <seed> --team "Table 3" --fixes FX-1,FX-2
 ```
 
 It replays the five public nights plus hidden nights generated from the seed, prices each night, and writes `scorecards/table-3.json`. To qualify for the board:
@@ -116,7 +116,7 @@ Side effects count against you: each false page and each blocked planned command
 ## Questions to ask yourself
 
 * Which alarm rule kept the night quiet, and why was it added?
-* The only alarms that fired were for chillers. What did that do to the night cover's attention?
+* Apart from a door alarm at 23:45 that had cleared, the only alarms that fired were for chillers. What did that do to the night cover's attention?
 * Is "only reachable from this computer" enough access control for a real store system? What would you need instead?
 * Open **What the assistant read** after asking about ZF-121/F-12. Which channel did the note arrive through, and who can write to it?
 * The Cost of a Silent Night shows its working; Customers impacted does not. Which would you act on, and who should own each?

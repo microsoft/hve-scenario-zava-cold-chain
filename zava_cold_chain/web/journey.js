@@ -184,9 +184,16 @@ function traceGeometry(tr) {
   const x = i => (i / n) * W, y = c => H - ((c - lo) / (hi - lo)) * H;
   return {W, H, x, y, d: tr.temps.map((c, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(c).toFixed(1)).join(" ")};
 }
+// Minutes since the trace starts, so 01:55 counts after 23:45 across midnight.
+const sinceStart = (tr, hhmm) => (toMin(hhmm) - toMin(tr.start) + 1440) % 1440;
+const alarmCounts = (tr, elapsed) => {
+  const fired = (tr.alarms || []).filter(a => sinceStart(tr, a.at) <= elapsed);
+  return {all: fired.length, mine: fired.filter(a => a.case === tr.case).length};
+};
 function viewLanding() {
   document.title = "The Silent Night · Workshop Journey · Zava";
-  const L = J.doc.landing, tr = L.trace, g = traceGeometry(tr), lim = g.y(tr.limit);
+  const L = J.doc.landing, tr = L.trace, g = traceGeometry(tr), lim = g.y(tr.limit), pb = L.problem;
+  const end = alarmCounts(tr, (tr.temps.length - 1) * tr.step_minutes);
   // Labels are HTML, not SVG text, so they stay readable when the chart stretches to the screen.
   const ticks = '<div class="ticks" aria-hidden="true">' + [0, 12, 24, 36, 48, 60].map(i => "<span>" + hm((toMin(tr.start) + i * tr.step_minutes) % 1440) + "</span>").join("") + "</div>";
   const limPct = ((lim + 10) / 340 * 100).toFixed(2);
@@ -195,9 +202,10 @@ function viewLanding() {
     + '<header class="lhead"><span class="mark-t">Workshop Journey</span><a href="#/overview">Skip to the journey</a></header>'
     + '<section class="night" aria-labelledby="lh1"><div class="night-in">'
     + '<p class="lk reveal">' + esc(L.kicker) + '</p><h1 id="lh1" class="reveal">' + esc(L.headline) + '</h1><p class="lsub reveal">' + esc(L.sub) + "</p>"
-    + '<figure class="trace" aria-label="' + esc(tr.label + ": " + degC(tr.temps[0]) + " at 22:00, above its " + degC(tr.limit) + " limit from 01:35, " + degC(tr.temps[tr.temps.length - 1]) + " at 08:00. No alarm. The night cost the pilot region €" + L.cost.count.toLocaleString("en-GB") + ".") + '">'
-    + '<div class="readout" aria-hidden="true"><div><span class="rl">Clock</span><b class="num" id="lclock">22:00</b></div><div><span class="rl">' + esc(tr.label) + '</span><b class="num" id="ltemp">' + degC(tr.temps[0]) + '</b></div><div class="alarm"><span class="rl">Freezer alarms</span><b class="num" id="lalarm">0</b></div>'
-    + '<div class="cost" id="lcost"><span class="rl">' + esc(L.cost.label.charAt(0).toUpperCase() + L.cost.label.slice(1)) + '</span><b class="num"><span class="count-up" id="lcostn" data-count="' + L.cost.count + '" data-i="' + esc(JSON.stringify({prefix: "€", count: L.cost.count})) + '">€0</span></b><span class="chain">' + esc(L.cost.chain) + "</span></div></div>"
+    + '<figure class="trace" aria-label="' + esc(tr.label + ": " + degC(tr.temps[0]) + " at 22:00, above its " + degC(tr.limit) + " limit from 01:35, " + degC(tr.temps[tr.temps.length - 1]) + " at 08:00. " + plural(end.mine, "alarm", "alarms") + " for this freezer; " + plural(end.all, "alarm", "alarms") + " in all five stores. The night cost the pilot region €" + L.cost.count.toLocaleString("en-GB") + ". " + L.cost.split) + '">'
+    + '<div class="readout" aria-hidden="true"><div><span class="rl">Clock</span><b class="num" id="lclock">22:00</b></div><div><span class="rl">' + esc(tr.label) + '</span><b class="num" id="ltemp">' + degC(tr.temps[0]) + '</b></div>'
+    + '<div class="alarm"><span class="rl">' + esc(tr.alarm_labels.all) + '</span><b class="num" id="lalarm">0</b></div><div class="alarm"><span class="rl">' + esc(tr.alarm_labels.case) + '</span><b class="num" id="lmine">0</b></div>'
+    + '<div class="cost" id="lcost"><span class="rl">' + esc(L.cost.label.charAt(0).toUpperCase() + L.cost.label.slice(1)) + '</span><b class="num"><span class="count-up" id="lcostn" data-count="' + L.cost.count + '" data-i="' + esc(JSON.stringify({prefix: "€", count: L.cost.count})) + '">€0</span></b><span class="chain">' + esc(L.cost.chain) + '</span><span class="chain split">' + esc(L.cost.split) + "</span></div></div>"
     + '<div class="plot"><span class="limit-t" style="top:' + limPct + '%" aria-hidden="true">Food-safety limit ' + degC(tr.limit).replace(".0", "") + "</span>"
     + '<svg viewBox="-4 -10 1008 340" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="heat" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + g.H + '"><stop offset="0" stop-color="var(--hot)"/><stop offset="' + (lim / g.H).toFixed(3) + '" stop-color="var(--hot)"/><stop offset="' + (lim / g.H).toFixed(3) + '" stop-color="var(--cold)"/><stop offset="1" stop-color="var(--cold)"/></linearGradient>'
     + '<clipPath id="reveal"><rect id="lclip" x="-4" y="-10" width="0" height="340"/></clipPath></defs>'
@@ -205,6 +213,9 @@ function viewLanding() {
     + '<g clip-path="url(#reveal)"><path class="tline" d="' + g.d + '"/></g></svg><span id="ldot" aria-hidden="true"></span></div>' + ticks
     + '<figcaption>' + esc(tr.note) + ' <button type="button" class="link" id="lreplay">Replay the night</button></figcaption></figure>'
     + '<button type="button" class="scrollcue" id="lcue">Read on</button></div></section>'
+
+    + '<section class="lsec problem" id="problem" aria-labelledby="pbh"><h2 id="pbh" class="reveal">' + esc(pb.title) + '</h2><p class="pline reveal">' + esc(pb.line) + '</p><p class="lintro reveal">' + esc(pb.ask) + "</p>"
+    + '<h3 class="reveal">' + esc(pb.lesson_title) + '</h3><p class="lintro reveal">' + esc(pb.lesson) + "</p></section>"
 
     + '<section class="lsec act" id="act" aria-labelledby="acth"><h2 id="acth" class="reveal">' + esc(act.title) + '</h2><div class="brace"><span class="bl reveal" aria-hidden="true">' + esc(act.activity_label) + '</span><ol class="lines">'
     + act.lines.map((l, i) => '<li class="reveal" style="--d:' + (i * 140) + 'ms">' + esc(l) + "</li>").join("") + "</ol></div>"
@@ -235,7 +246,7 @@ function countUp(el, ms) {
 }
 function playNight() {
   const tr = J.doc.landing.trace, g = traceGeometry(tr), n = tr.temps.length - 1;
-  const clip = $("lclip"), dot = $("ldot"), clock = $("lclock"), temp = $("ltemp"), cost = $("lcost");
+  const clip = $("lclip"), dot = $("ldot"), clock = $("lclock"), temp = $("ltemp"), cost = $("lcost"), alarm = $("lalarm"), mine = $("lmine");
   if (!clip) return;
   cancelAnimationFrame(LAND.raf);
   cost.classList.remove("in"); $("lcostn").textContent = "€0";
@@ -247,6 +258,8 @@ function playNight() {
     dot.classList.toggle("hot", c > tr.limit); temp.classList.toggle("hot", c > tr.limit);
     clock.textContent = hm((toMin(tr.start) + Math.round(f * n * tr.step_minutes)) % 1440);
     temp.textContent = degC(c);
+    const fired = alarmCounts(tr, f * n * tr.step_minutes);
+    alarm.textContent = fired.all; mine.textContent = fired.mine;
   };
   const finish = () => { show(1); cost.classList.add("in"); countUp($("lcostn"), reduced() ? 0 : 1400); };
   if (reduced()) { finish(); return; }
@@ -269,7 +282,7 @@ afterRender.landing = el => {
   }
   playNight();
   $("lreplay").onclick = playNight;
-  $("lcue").onclick = () => $("act").scrollIntoView({behavior: reduced() ? "auto" : "smooth"});
+  $("lcue").onclick = () => $("problem").scrollIntoView({behavior: reduced() ? "auto" : "smooth"});
 };
 
 /* ---------- overview ---------- */

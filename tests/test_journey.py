@@ -16,7 +16,8 @@ import urllib.request
 from pathlib import Path
 from unittest import mock
 
-from zava_cold_chain import journey
+from zava_cold_chain import business, journey
+from zava_cold_chain.simulator import clock, run_night
 
 from tests.sqlite_case import SQLiteTestCase
 
@@ -126,6 +127,42 @@ class Content(unittest.TestCase):
                     self.assertNotIn("\u2014", s)
                     self.assertNotIn("\u2013", s)
                     self.assertIsNone(re.search(r"<[A-Za-z/]", s), "no HTML in content")
+
+
+class LandingMatchesReplay(SQLiteTestCase):
+    """Every number on the landing page comes from the silent-night replay, so the story can't contradict the simulator."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.L = journey.content()["landing"]
+        cls.world = run_night("silent-night")
+        cls.cost = business.night_cost(cls.world)
+
+    def test_trace_is_the_replay(self):
+        tr = self.L["trace"]
+        hist = {r["t"]: r["temp"] for r in self.world.store.history(tr["case"])}
+        start = _minutes(tr["start"])
+        for i, temp in enumerate(tr["temps"][:-1]):
+            with self.subTest(i=i):
+                self.assertAlmostEqual(round(hist[start + i * tr["step_minutes"]], 1), temp, places=1)
+        self.assertAlmostEqual(round(self.world.cases[tr["case"]].temp, 1), tr["temps"][-1], places=1)
+
+    def test_alarm_list_is_the_replay(self):
+        replay = [{"at": clock(a["t"]), "case": a["case"]} for a in self.world.store.alarms()]
+        self.assertEqual([{"at": a["at"], "case": a["case"]} for a in self.L["trace"]["alarms"]], replay)
+
+    def test_cost_and_split(self):
+        self.assertEqual(self.L["cost"]["count"], round(self.cost["total_eur"]))
+        split = self.L["cost"]["split"]
+        self.assertIn(f"€{round(self.cost['direct_eur'], -3):,.0f}", split)
+        self.assertIn(f"€{round(self.cost['risk_eur']):,}", split)
+
+    def test_freezers_found_by_an_alarm(self):
+        item = next(i for i in self.L["numbers"]["items"] if i["label"] == "Warm freezers found by an alarm")
+        freezers = [d for d in self.cost["detection"] if "/F-" in d["case"]]
+        self.assertEqual(item["count"], sum(1 for d in freezers if d["found_by"] == "alarm"))
+        self.assertEqual(item["suffix"], f" of {len(freezers)}")
 
 
 class Disk(unittest.TestCase):

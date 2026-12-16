@@ -7,23 +7,40 @@ For trainers and coaches. The participant guide is [exercises.md](exercises.md).
 
 ## Before the day
 
+Commands below use `python3`; on Windows, type `py` instead. Run them from the scenario folder.
+
 1. Pick a secret seed for the hidden nights, any whole number. Don't use the default `2026`; participants can run that one themselves.
 2. On the untouched code, score the baseline:
 
    ```bash
-   python -m zava_cold_chain gauntlet --seed <seed> --baseline
+   python3 -m zava_cold_chain gauntlet --seed <seed> --baseline
    ```
 
    This writes `scorecards/baseline.json`. The leaderboard compares every table with it.
 3. Start the dashboard and leave it running on the trainer's screen:
 
    ```bash
-   python -m zava_cold_chain serve --scorecards scorecards
+   python3 -m zava_cold_chain serve --scorecards scorecards
    ```
 
 4. Agree how tables hand in scorecards: a shared folder, a chat channel or a USB stick. Each scorecard is one small JSON file that you copy into `scorecards/`.
 5. Print the character cards below for the coaches.
 6. Read the reference run in `workshop/reference-run/`: one complete pass of the lifecycle on this repo, with a BRD, a PRD, security and Responsible AI plans and a reviewed fix. Its README explains what it covers. It gives away the answer, so keep it from tables until the debrief.
+
+## Opening talk track
+
+Chapter 01, about five minutes. Say these in order. They match the landing page at `/journey` and the README.
+
+1. "This is a sample project. We use it to practise the HVE lifecycle, not to learn refrigeration."
+2. "The business problem: freezers fail overnight, nobody finds out until morning, and Zava loses the stock and its shoppers' trust."
+3. "Six alarms fired that night: a freezer door at 23:45, five chillers at 01:55. Night cover answered every one. None was for the fifteen freezers that failed."
+4. "It cost the pilot region €260,411. About €35,000 is food, sales and callouts; €225,000 is the risk of a recall. Across 400 stores, about €20.8M."
+5. "The monitor is big on purpose. It has 16 screens and still missed every freezer. Part of your job is deciding what the night cover actually needs, and leaving out the rest."
+6. "Don't fix anything yet. What questions does this night raise?"
+
+If someone asks "so were there alarms or not?": yes, six, and that is the point. Each rule did its job for one fault; nothing watched the whole night. The door alarm at 23:45 was on a freezer that later failed, but the door was closed and the alarm cleared long before the freezer warmed, so it doesn't count as finding it.
+
+Always say euros, and always €260,411 and about €20.8M. Don't round to other figures on the fly.
 
 ## Run sheet: the one-day version
 
@@ -32,7 +49,7 @@ This is the one-day version. For three days, start the dashboard and open the Da
 
 | Time | Who | What | On screen |
 |---|---|---|---|
-| 09:00 | Everyone | Open on the money. Replay `silent-night` at ×60 and let the room watch the Cost of a Silent Night climb. Stop at 08:00 on the newspaper | Business impact |
+| 09:00 | Everyone | Open with the [talk track](#opening-talk-track), then replay `silent-night` at ×60 and let the room watch the Cost of a Silent Night climb. Stop at 08:00 on the newspaper | Business impact |
 | 09:20 | Executives and engineers | Chapter 03: interviews with the five characters. Find the problem, not the fix | Live feed, Known issues |
 | 10:15 | Executives and engineers | Chapter 04: agree the outcome and its measure. Executives move the assumption sliders and decide which figures they would put their name to | Business impact |
 | 10:45 | Break | Form one table per failure: alarms, commands, identity, assistant, ownership | |
@@ -48,7 +65,7 @@ For a half day, keep 09:00 to 10:45 and 15:00 to 16:40, and give tables one prep
 
 ## Character cards
 
-Coaches play these people in chapter 03. Each has something they know, something they believe, something they won't say unless asked well, and a line to use. Stay in role; answer only what is asked.
+Coaches, the people at each table, play these people in chapter 03. The DT Coach agent does not play them; it guides the method. Each character has something they know, something they believe, something they won't say unless asked well, and a line to use. Stay in role; answer only what is asked.
 
 ### Night store manager
 

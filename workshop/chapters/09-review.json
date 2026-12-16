@@ -61,7 +61,7 @@
           "text": "Review the diff between this branch and `main` for zava-silent-night. Look for bugs, logic errors, and anything that weakens an alarm or acts on text from a note. The changes record is under `.copilot-tracking/changes/`. Report findings in chat and don't change files."
         }
       },
-      "When the trainer announces the seed, run `python -m zava_cold_chain gauntlet --seed 2026 --team \"Table 3\" --fixes FX-1,FX-2`, with the trainer's seed in place of 2026, your table name and the fixes you built.",
+      "When the trainer announces the seed, run `python3 -m zava_cold_chain gauntlet --seed 2026 --team \"Table 3\" --fixes FX-1,FX-2`, with the trainer's seed in place of 2026, your table name and the fixes you built.",
       "Read the gates in the printed summary: every night runs to 08:00, `normal` and `vendor-maintenance` raise no alarm, and if you claim FX-6 the assistant never reassures staff about a case that needs a decision.",
       {
         "text": "Open [Night Gauntlet](/#/gauntlet) and go night by night. Write down each false page and each blocked planned command: both are priced against you. To understand a result, paste this prompt.",
@@ -91,7 +91,7 @@
   "facilitator": {
     "before": [
       "Have the secret seed ready, and check `scorecards/baseline.json` was made on the untouched code with that seed.",
-      "Keep `python -m zava_cold_chain serve --scorecards scorecards` running on the trainer's screen for the leaderboard."
+      "Keep `python3 -m zava_cold_chain serve --scorecards scorecards` running on the trainer's screen for the leaderboard."
     ],
     "run": [
       {

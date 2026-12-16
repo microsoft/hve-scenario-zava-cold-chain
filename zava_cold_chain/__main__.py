@@ -1,6 +1,6 @@
 # Copyright (c) Microsoft Corporation.
 # Licensed under the MIT license.
-"""Command line: python -m zava_cold_chain serve | replay <night> | nights | gauntlet"""
+"""Command line: python3 -m zava_cold_chain check | serve | replay <night> | nights | gauntlet | recipe-check"""
 from __future__ import annotations
 
 import argparse
@@ -51,9 +51,22 @@ def cmd_gauntlet(args) -> None:
     print(f"\nScorecard written to {out}. Give it to your trainer for the leaderboard.")
 
 
+def cmd_check(args) -> None:
+    from . import setup_check
+    raise SystemExit(setup_check.cli(args))
+
+
+def cmd_recipe_check(args) -> None:
+    from . import recipe_check
+    raise SystemExit(recipe_check.cli(args))
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="python -m zava_cold_chain", description="Zava cold-chain monitoring scenario (fictitious, local only)")
     sub = p.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("check", help="check this laptop is ready for the workshop, with a fix for anything that fails")
+    c.add_argument("--no-tests", action="store_true", help="skip running the tests")
+    c.set_defaults(func=cmd_check)
     s = sub.add_parser("serve", help="start the dashboard on 127.0.0.1")
     s.add_argument("--port", type=int, default=8740)
     s.add_argument("--night", default="normal", choices=available_nights())
@@ -75,6 +88,16 @@ def main() -> None:
     g.add_argument("--baseline", action="store_true", help="trainer only: score the untouched code as the baseline")
     g.add_argument("--out", type=Path, help="where to write the scorecard (default scorecards/<team>.json)")
     g.set_defaults(func=cmd_gauntlet)
+    rc = sub.add_parser("recipe-check", help="grade a workshop run against every chapter's Done when list")
+    rc.add_argument("--root", help="the run's folder (default: this repository)")
+    rc.add_argument("--slug", help="project slug the agents used (default: zava-silent-night from workshop/journey.json)")
+    rc.add_argument("--chapter", help="check one chapter, for example 05")
+    rc.add_argument("--scorecard", type=Path, help="Night Gauntlet scorecard for chapter 09 (default: newest scorecards/*.json under the root)")
+    rc.add_argument("--seed", type=int, help="the announced seed; the scorecard must match it")
+    rc.add_argument("--url", help="check the monitor answers here, for example http://127.0.0.1:8740")
+    rc.add_argument("--no-tests", action="store_true", help="don't run python -m unittest")
+    rc.add_argument("--out", type=Path, default=Path("recipe-check"), help="folder for report.json and report.md (default recipe-check)")
+    rc.set_defaults(func=cmd_recipe_check)
     args = p.parse_args()
     args.func(args)
 

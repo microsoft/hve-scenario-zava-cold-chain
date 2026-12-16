@@ -24,9 +24,9 @@
   "delivery_start": null,
   "outcome": {
     "title": "The Silent Night, in three days",
-    "story": "One morning every freezer in Zava's five pilot stores is warm, and the only alarms all night were for other cases. Over three days your team finds out why, decides what to fix, builds it with HVE Core and proves it on nights nobody has seen.",
+    "story": "One morning all 15 freezers in Zava's five pilot stores are warm. Six alarms fired overnight, and none of them was for those freezers. Over three days your team finds out why, decides what to fix, builds it with HVE Core and proves it on nights nobody has seen.",
     "statement": "Cut the Cost of a Silent Night without breaking routine operations.",
-    "measure": "Euros protected on hidden nights in the Night Gauntlet, against the trainer's baseline for the same seed.",
+    "measure": "Euros protected in the Night Gauntlet: the cost of every night, including hidden ones the trainer generates, before and after your fix.",
     "must_not_change": "A scheduled defrost that ends on time raises no alarm.",
     "figures": [
       {
@@ -38,15 +38,15 @@
         "value": "about €20.8M"
       },
       {
-        "label": "Night Gauntlet baseline at seed 2026",
+        "label": "Night Gauntlet baseline at seed 2026, every night added up",
         "value": "€768,013"
       }
     ]
   },
   "landing": {
     "kicker": "Zava, five pilot stores, one night",
-    "headline": "Fifteen freezers went warm overnight. Not one of them raised an alarm.",
-    "sub": "Staff found them when they opened the doors. The five chillers that went warm did alarm, and the night cover fixed every one.",
+    "headline": "Fifteen freezers went warm overnight. No alarm said so.",
+    "sub": "Six alarms did fire: a freezer door left open at 23:45, closed and cleared, then five chillers at 01:55. Night cover answered all six. Staff found the fifteen freezers when they opened up.",
     "trace": {
       "case": "ZF-118/F-12",
       "label": "Freezer F-12, store ZF-118",
@@ -117,23 +117,43 @@
         51.7,
         52.4
       ],
-      "note": "Readings from the simulator's silent-night replay, one every 10 minutes."
+      "note": "Readings from the simulator's silent-night replay, one every 10 minutes. The alarm counts are the replay's own alarms.",
+      "alarm_labels": {
+        "all": "Alarms so far, all five stores",
+        "case": "Alarms for freezer F-12"
+      },
+      "alarms": [
+        {"at": "23:45", "case": "ZF-104/F-11", "what": "Freezer door left open"},
+        {"at": "01:55", "case": "ZF-104/C-20", "what": "Chiller above 8 °C"},
+        {"at": "01:55", "case": "ZF-118/C-20", "what": "Chiller above 8 °C"},
+        {"at": "01:56", "case": "ZF-121/C-20", "what": "Chiller above 8 °C"},
+        {"at": "01:58", "case": "ZF-130/C-20", "what": "Chiller above 8 °C"},
+        {"at": "01:59", "case": "ZF-101/C-20", "what": "Chiller above 8 °C"}
+      ]
     },
     "cost": {
       "count": 260411,
       "label": "what the night cost the pilot region",
-      "chain": "about €20.8M if the same night reached all 400 stores"
+      "chain": "about €20.8M if the same night reached all 400 stores",
+      "split": "About €35,000 is lost stock, lost sales and callouts. €225,000 is the expected cost of a recall."
+    },
+    "problem": {
+      "title": "The business problem",
+      "line": "Freezers fail overnight, nobody finds out until morning, and Zava loses the stock and its shoppers' trust.",
+      "ask": "Your job: a change that gets a warm freezer noticed in minutes, without paging anyone for a routine defrost.",
+      "lesson_title": "Why the monitor is so big",
+      "lesson": "Zava's monitor has 16 screens, a tour and an AI assistant, and it still missed every freezer. More dashboard is not the fix. Part of your job is to decide what the night cover really needs to see, and to leave out the rest."
     },
     "activity": {
       "title": "Everything did its job",
       "lines": [
         "Every alarm rule ran exactly as it was written.",
-        "Every alarm that fired was answered.",
+        "Six alarms fired, a door at 23:45 and five chillers at 01:55, and night cover answered all six.",
         "The vendor's overnight change had an approved ticket.",
         "The store assistant answered every question staff asked it.",
         "Nobody on the night shift broke a rule in the runbook."
       ],
-      "outcome": "And the night still cost the pilot region €260,411.",
+      "outcome": "And the night still cost the pilot region €260,411. Each rule handled one fault at a time; nothing was watching the whole night.",
       "activity_label": "Activity",
       "outcome_label": "Outcome"
     },
@@ -145,7 +165,7 @@
       "rows": [
         {
           "output": "An alarm rule",
-          "outcome": "A warm freezer found in minutes, before the stock is lost"
+          "outcome": "Night cover hears about a warm freezer within minutes, while the stock can still be saved"
         },
         {
           "output": "A merged pull request",
@@ -174,7 +194,7 @@
           "count": 260411,
           "suffix": "",
           "label": "What one silent night cost the pilot region",
-          "goal": "Lower, on nights nobody has seen"
+          "goal": "Lower, on nights nobody has seen. Most of it is recall risk, not food"
         },
         {
           "prefix": "about €",
@@ -186,10 +206,10 @@
         },
         {
           "prefix": "",
-          "count": 15,
+          "count": 0,
           "suffix": " of 15",
-          "label": "Warm freezers that raised no alarm",
-          "goal": "None"
+          "label": "Warm freezers found by an alarm",
+          "goal": "All 15"
         },
         {
           "prefix": "",
@@ -795,7 +815,7 @@
       "id": "scorecard",
       "name": "Night Gauntlet scorecard",
       "chapter": "09",
-      "made_by": "python -m zava_cold_chain gauntlet",
+      "made_by": "python3 -m zava_cold_chain gauntlet",
       "kind": "create",
       "path": "scorecards/*.json",
       "reads": [
