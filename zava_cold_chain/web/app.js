@@ -933,7 +933,7 @@ const STORIES = {
     {at: "00:53", route: "case/ZF-104/F-11", target: "#chart", tag: "Cleared", title: "Back within the limit", text: "The case cools below −12 °C and the alarm clears at 00:53. The orange line marks when the alarm was raised. The system worked, with one gap: a contact list nobody owns."},
     {at: "06:00", route: "store/ZF-118", target: byText("#sfeed li", "Receiving check"), tag: "One more thing", title: "A delivery nobody checks", text: "At 06:00 a frozen-goods truck reaches Lakeshore before any staff arrive, so nobody checks its temperature."},
   ]},
-  "mass-defrost": {name: "The silent night", summary: "One remote command puts every freezer into a defrost that never ends, and no alarm fires.", frames: [
+  "mass-defrost": {name: "The endless defrost", summary: "One remote command puts every freezer into a defrost that never ends, and no alarm fires.", frames: [
     {at: "22:00", route: "overview", target: "#story", tag: "Start", title: "Same stores, a different night", text: "The same five stores, the same cases and the same people on call. Keep an eye on the alarm count as the night goes on."},
     {at: "23:00", route: "overview", target: byText("#latest li", "DEFROST"), tag: "Routine", title: "The nightly defrost runs and ends on time", text: "Twenty minutes of defrost, then the freezers cool down again. So far, a normal night."},
     {at: "01:08", route: "overview", target: "#vendor", tag: "Remote session", title: "The vendor link opens", text: "At 01:08 someone opens a remote session with the vendor’s shared service account. No maintenance is planned tonight."},
