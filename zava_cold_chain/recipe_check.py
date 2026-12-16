@@ -35,7 +35,9 @@ TAG = re.compile(r"(?:[(\[]|\*\*|\bstatus:?\s*)(validated|assumed|unknown|confli
 DATE = re.compile(r"\b20\d\d\b|\bQ[1-4]\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d"
                   r"|\bwithin\s+\d+\s+(?:day|week|month|year)s?\b|\bmonths?\s+\d+\b|\b\d+\s+months?\b", re.I)
 OWNER = re.compile(r"\bowner|\bowned by\b|\baccountable\b", re.I)
-RESOLVED = re.compile(r"resolv\w*|\baccepted\b|\baddressed\b|\bfixed\b|\bcorrect(?:ed|ion)\b", re.I)
+RESOLVED = re.compile(r"\bresolv\w*|\baccepted\b|\baddressed\b|\bfixed\b|\bcorrect(?:ed|ion)\b", re.I)
+NEGATED = re.compile(r"\bunresolved\b|\bnot\s+(?:yet\s+)?(?:resolv\w*|accepted|addressed|fixed|corrected)\b"
+                     r"|\bstatus\s*:?\s*(?:open|pending|outstanding)\b", re.I)
 OUTCOME = re.compile(r"\bpass(?:ed|es)?\b|\bfollow[- ]up\b|\bresidual work\b|\bconformant\b", re.I)
 SCENARIO = ("import json\n"
             "from zava_cold_chain import business, simulator\n"
@@ -83,6 +85,15 @@ def ac_ids(text: str) -> set:
 def hmw_count(text: str) -> int:
     """Distinct lines that ask a how-might-we question."""
     return len({line.strip() for line in text.splitlines() if re.search(r"\bhow might we\b.*\?", line, re.I)})
+
+
+def resolution(text: str) -> str:
+    """Whether a finding's text shows it resolved, open or unclear. Saying it is not resolved never counts as resolving it."""
+    negated = bool(NEGATED.search(text))
+    affirmed = bool(RESOLVED.search(NEGATED.sub(" ", text)))
+    if affirmed and negated:
+        return "unclear"
+    return "resolved" if affirmed else "open"
 
 
 def claim_labels(text: str) -> Dict[str, int]:
@@ -512,19 +523,25 @@ def ch08(ch: Chapter) -> None:
     if ch.need(2, "heuristic", plans, "plan"):
         folder = run.root / ".copilot-tracking" / "reviews" / "plans"
         critiques = sorted(folder.rglob("*critique*.md")) if folder.is_dir() else []
-        highs, still_open = [], []
+        highs, still_open, unclear = [], [], []
         for path in critiques:
             for _, head, body in sections(run.read(path)):
                 if re.search(r"\[(?:high|critical)\]", head, re.I):
                     highs.append(head)
-                    if not RESOLVED.search(body):
+                    state = resolution(body)
+                    if state == "open":
                         still_open.append(head.split(":")[0])
+                    elif state == "unclear":
+                        unclear.append(head.split(":")[0])
         if not critiques:
             ch.add(2, "heuristic", WARN, "A plan exists, but no critique under .copilot-tracking/reviews/plans/.", plans[:1])
+        elif still_open:
+            ch.add(2, "heuristic", FAIL, "Not resolved: " + ", ".join(still_open), plans[:1] + critiques[:1])
+        elif unclear:
+            ch.add(2, "heuristic", WARN, "Unclear whether these are resolved: " + ", ".join(unclear), plans[:1] + critiques[:1])
         else:
-            ch.add(2, "heuristic", FAIL if still_open else PASS,
-                   ("Not resolved: " + ", ".join(still_open)) if still_open
-                   else f"{len(highs)} High or Critical finding(s), each resolved or accepted.", plans[:1] + critiques[:1])
+            ch.add(2, "heuristic", PASS, f"{len(highs)} High or Critical finding(s), each resolved or accepted.",
+                   plans[:1] + critiques[:1])
     changes = run.artifact("rpi-changes")
     ch.add(3, "auto", PASS if changes else FAIL,
            f"Found {len(changes)} changes record(s)." if changes else f"Nothing at {run.pattern('rpi-changes')}.", changes[:1])

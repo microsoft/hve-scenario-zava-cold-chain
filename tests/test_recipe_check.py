@@ -47,6 +47,15 @@ class TextRules(unittest.TestCase):
         filled = "* A-1: budget holds. Owner: Finance\n* A-2: phased rollout. Owner: Executive sponsor\n"
         self.assertEqual(rc.assumption_owners(filled)[0], rc.PASS)
 
+    def test_negated_statuses_are_never_counted_as_resolved(self):
+        cases = {"Status: resolved in plan v2": "resolved", "Accepted risk, owned by IT": "resolved",
+                 "Status: unresolved": "open", "Status: not resolved": "open", "Not yet addressed": "open",
+                 "Status: open": "open", "No decision yet": "open",
+                 "Not fixed in v1; fixed in v2": "unclear"}
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual(rc.resolution(text), expected)
+
 
 class EmptyRun(unittest.TestCase):
     """A folder where nobody has done anything: the negative control."""
