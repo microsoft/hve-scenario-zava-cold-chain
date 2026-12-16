@@ -65,8 +65,8 @@
   "facilitator": {
     "before": [
       "Pick a secret seed for the hidden nights, any whole number. Don't use 2026: participants can run that one themselves.",
-      "On the untouched code, score the baseline with `python -m zava_cold_chain gauntlet --seed 2026 --baseline`, putting your secret seed in place of 2026. It writes `scorecards/baseline.json`.",
-      "Start `python -m zava_cold_chain serve --scorecards scorecards` on the trainer's screen and leave it running.",
+      "On the untouched code, score the baseline with `python3 -m zava_cold_chain gauntlet --seed 2026 --baseline`, putting your secret seed in place of 2026. It writes `scorecards/baseline.json`.",
+      "Start `python3 -m zava_cold_chain serve --scorecards scorecards` on the trainer's screen and leave it running.",
       "Agree how tables hand in scorecards: a shared folder, a chat channel or a USB stick.",
       "Print the character cards from [docs/facilitator.md](docs/facilitator.md) for the coaches, one card per coach and never the case file."
     ],

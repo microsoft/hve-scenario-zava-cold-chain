@@ -91,8 +91,8 @@
   },
   "facilitator": {
     "before": [
-      "During the 14:45 break, merge the funded branches into one branch, for example `board-portfolio`, with `/hve-core:git-merge`. Run `python -m zava_cold_chain gauntlet --seed 2026 --team \"Board portfolio\" --fixes FX-1,FX-2` with your secret seed and the funded fixes, and copy the scorecard into `scorecards/`.",
-      "Start `python -m zava_cold_chain serve --scorecards scorecards` on that branch and replay `normal`, ready for a card.",
+      "During the 14:45 break, merge the funded branches into one branch, for example `board-portfolio`, with `/hve-core:git-merge`. Run `python3 -m zava_cold_chain gauntlet --seed 2026 --team \"Board portfolio\" --fixes FX-1,FX-2` with your secret seed and the funded fixes, and copy the scorecard into `scorecards/`.",
+      "Start `python3 -m zava_cold_chain serve --scorecards scorecards` on that branch and replay `normal`, ready for a card.",
       "Choose the card. Fleet defrost with no end time shows a funded alarm or guardrail fix working. Planned 40-minute vendor defrost tests that planned work still goes through without a page. A note that tells the assistant what to say tests the assistant decision. Door left open shows the original alarm still works."
     ],
     "run": [
@@ -134,7 +134,7 @@
     "It has triage, diagnosis, mitigation and root cause sections",
     "It records your table's decision: hotfix now or a follow-up with an owner",
     "`data/runbook.md` is updated on your branch and still says synthetic in its first lines",
-    "`python -m unittest` passes"
+    "`python3 -m unittest` passes"
   ],
   "stuck": [
     {

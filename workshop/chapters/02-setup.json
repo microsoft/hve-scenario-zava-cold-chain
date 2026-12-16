@@ -11,7 +11,7 @@
   "minutes": 45,
   "scenario": "Before anyone can change the monitor, every laptop has to run it, pass its tests and have HVE Core ready in GitHub Copilot Chat.",
   "why": "Every later chapter writes files under the same project slug, `zava-silent-night`, on your table's branch. If setup differs between laptops, the tools write to places the Workshop Journey can't find.",
-  "objective": "Run the monitor and its tests from the repo root, install HVE Core, confirm Session Target says Copilot, and work on your table's branch.",
+  "objective": "Run the setup check from the repo root, start the monitor, install HVE Core, confirm Session Target says Copilot, and work on your table's branch.",
   "needs": [],
   "produces": [
     "setup-check"
@@ -78,9 +78,9 @@
   ],
   "attendee": {
     "steps": [
-      "Clone the repo and open its folder in VS Code. Run every command from the repo root: the package isn't installed, so `python -m zava_cold_chain` only works there.",
-      "Run `python -m unittest` and check that every test passes. If `python` isn't found, use `python3` on macOS and Linux or `py` on Windows.",
-      "Start the dashboard with `python -m zava_cold_chain serve`. The terminal prints two links: open the Workshop Journey, then open [System health](/#/health) in the dashboard. Keep the terminal open while you work.",
+      "Clone the scenario with `git clone https://github.com/microsoft/hve-scenario-zava-cold-chain.git`, then `cd hve-scenario-zava-cold-chain` and open that folder in VS Code. It is the scenario, not the HVE Core repo: it contains `zava_cold_chain/`. Run every command from this folder: the package isn't installed, so `python3 -m zava_cold_chain` only works there.",
+      "Run `python3 -m zava_cold_chain check` (on Windows, `py -m zava_cold_chain check`). It runs the tests and checks Python, the folder, git and the port. For anything that says FAIL, do what its Fix line says, then run it again.",
+      "Start the dashboard with `python3 -m zava_cold_chain serve`. The terminal prints two links: open the Workshop Journey, then open [System health](/#/health) in the dashboard. Keep the terminal open while you work.",
       {
         "text": "Install HVE Core: install the hve-core plugin, or paste this prompt into Copilot Chat. Then open the agent picker and check that DT Coach and RPI Agent are listed.",
         "prompt": {
@@ -100,12 +100,13 @@
   },
   "coach": {
     "ask": [
-      "Does `python -m unittest` pass on every laptop at the table?",
+      "Does `python3 -m zava_cold_chain check` show no FAIL on every laptop at the table?",
       "Which branch are you on?",
       "What does the Session Target button say?"
     ],
     "mistakes": [
-      "Running commands from a subfolder, so `python -m zava_cold_chain` isn't found",
+      "Running commands from a subfolder, so `python3 -m zava_cold_chain` isn't found",
+      "Opening the HVE Core repo instead of the scenario",
       "Working on `main` instead of the table's branch",
       "Session Target set to something other than Copilot"
     ],
@@ -115,14 +116,14 @@
   },
   "facilitator": {
     "before": [
-      "Send the pre-work a week ahead: clone the repo, run `python -m unittest`, install HVE Core.",
+      "Send the pre-work a week ahead: clone the repo, run `python3 -m zava_cold_chain check`, install the hve-core plugin. Run a prerequisite office hour for anyone whose check shows a FAIL.",
       "Decide table numbers and the branch pattern, for example `table-3`."
     ],
     "run": [
       {
         "at": "10:00",
         "minutes": 10,
-        "do": "Everyone runs `python -m unittest` from the repo root and raises a hand when it passes."
+        "do": "Everyone runs `python3 -m zava_cold_chain check` from the repo root and raises a hand when it shows no FAIL."
       },
       {
         "at": "10:10",
@@ -135,7 +136,7 @@
         "do": "Tables run `/hve-core:git-setup` and make their branch. Read the Words list aloud."
       }
     ],
-    "good_answer": "On every laptop: 61 tests pass, the monitor opens at `http://127.0.0.1:8740`, the agent picker lists DT Coach and RPI Agent, Session Target says Copilot, and `git branch --show-current` shows the table's branch.",
+    "good_answer": "On every laptop: `python3 -m zava_cold_chain check` shows no FAIL, the monitor opens at `http://127.0.0.1:8740`, the agent picker lists DT Coach and RPI Agent, Session Target says Copilot, and `git branch --show-current` shows the table's branch.",
     "watch_for": [
       "Laptops where a corporate proxy blocks the HVE Core install. Pair them for today and fix it after.",
       "Someone editing code on `main`"
@@ -143,7 +144,7 @@
     "demo": "On the trainer's laptop, show the agent picker, the Session Target button and the empty `.copilot-tracking/` folder that later chapters fill."
   },
   "done_when": [
-    "`python -m unittest` passes from the repo root",
+    "`python3 -m unittest` passes from the repo root",
     "The monitor opens at `http://127.0.0.1:8740`",
     "The agent picker lists DT Coach, BRD Builder and RPI Agent",
     "Session Target says Copilot",
@@ -151,12 +152,28 @@
   ],
   "stuck": [
     {
-      "if": "`python` isn't found",
-      "then": "Use `python3` on macOS and Linux or `py` on Windows. You need Python 3.9 or later."
+      "if": "`python3` isn't found",
+      "then": "On Windows, use `py` instead. Elsewhere, install Python 3.9 or later from python.org, or try `python`."
+    },
+    {
+      "if": "It says No module named zava_cold_chain",
+      "then": "You're not in the scenario folder. Run `cd` into the folder that contains `zava_cold_chain/`, then try again."
+    },
+    {
+      "if": "A test fails",
+      "then": "Run `python3 -m zava_cold_chain check`: it names the failing test and what to try. If it still fails, show the last lines to your coach and pair with a neighbour for now."
+    },
+    {
+      "if": "You opened HVE Core instead of the scenario",
+      "then": "The scenario folder contains `zava_cold_chain/` and `workshop/`. Clone https://github.com/microsoft/hve-scenario-zava-cold-chain and open that folder."
+    },
+    {
+      "if": "The folder came from a zip, not git clone",
+      "then": "Clone it instead. The last step makes a branch, and that needs git."
     },
     {
       "if": "Port 8740 is already in use",
-      "then": "Run `python -m zava_cold_chain serve --port 8741`."
+      "then": "Run `python3 -m zava_cold_chain serve --port 8741`."
     },
     {
       "if": "HVE Core won't install",

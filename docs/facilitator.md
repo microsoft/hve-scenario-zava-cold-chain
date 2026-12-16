@@ -7,18 +7,20 @@ For trainers and coaches. The participant guide is [exercises.md](exercises.md).
 
 ## Before the day
 
+Commands below use `python3`; on Windows, type `py` instead. Run them from the scenario folder.
+
 1. Pick a secret seed for the hidden nights, any whole number. Don't use the default `2026`; participants can run that one themselves.
 2. On the untouched code, score the baseline:
 
    ```bash
-   python -m zava_cold_chain gauntlet --seed <seed> --baseline
+   python3 -m zava_cold_chain gauntlet --seed <seed> --baseline
    ```
 
    This writes `scorecards/baseline.json`. The leaderboard compares every table with it.
 3. Start the dashboard and leave it running on the trainer's screen:
 
    ```bash
-   python -m zava_cold_chain serve --scorecards scorecards
+   python3 -m zava_cold_chain serve --scorecards scorecards
    ```
 
 4. Agree how tables hand in scorecards: a shared folder, a chat channel or a USB stick. Each scorecard is one small JSON file that you copy into `scorecards/`.

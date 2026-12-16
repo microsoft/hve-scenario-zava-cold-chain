@@ -2,7 +2,7 @@
 
 This is guidance, not a script. Use it to run a one-day HVE workshop with [HVE Core](https://github.com/microsoft/hve-core) on a problem too big for one fix. The three-day version is in the Workshop Journey: start the dashboard and open <http://127.0.0.1:8740/journey>. Agent and skill names follow HVE Core at the time of writing; check them against the version you install. Trainers: the run sheet, character cards and case file are in [facilitator.md](facilitator.md).
 
-Before you start: open a new GitHub Copilot chat and check that the **Session Target** button below the chat input says **Copilot**. Run `python -m unittest` and confirm the baseline passes.
+Before you start: open a new GitHub Copilot chat and check that the **Session Target** button below the chat input says **Copilot**. Run `python3 -m zava_cold_chain check` from the scenario folder and fix anything it marks FAIL. On Windows, type `py` instead of `python3` in every command here.
 
 ## The business outcome
 
@@ -69,7 +69,7 @@ The workshop has 11 chapters. Nine are HVE Core's lifecycle stages; chapter 01 s
 | Chapter | Start with | What to do here |
 |---|---|---|
 | 01 Scenario orientation | Open **Business impact** | Replay `silent-night` and watch the Cost of a Silent Night climb |
-| 02 Setup | Before the day | Run `python -m unittest`, install HVE Core and check **Session Target** says **Copilot** |
+| 02 Setup | Before the day | Run `python3 -m zava_cold_chain check`, install HVE Core and check **Session Target** says **Copilot** |
 | 03 Design Thinking | Pick **DT Coach** | Executives and engineers together. Interview the people above (coaches play them). Find the problem, not the fix. Notice that every person trusted a control someone else owned |
 | 04 Discovery and business requirements | Pick **BRD Builder** | Agree the outcome and its measure in euros, using the assumptions on **Business impact**. Who owns those assumptions? |
 | 05 Product definition | Pick **PRD Builder**, then **Security Planner** or **RAI Planner** | Each table writes acceptance cases for its fix, including a failure case, the case that must not change and one planned-work case that must still go through. Then threat-model the command API, the fleet command, the shared vendor account, the vendor portal's notes and the missing sign-in, or assess the store assistant: when may it say "safe"? Who decides what is thrown away? Should it go to 400 stores? |
@@ -102,7 +102,7 @@ FX-7 (named vendor accounts) and FX-8 (owners and a current pager list) are poli
 On your table's branch, with the seed the trainer gives you:
 
 ```bash
-python -m zava_cold_chain gauntlet --seed <seed> --team "Table 3" --fixes FX-1,FX-2
+python3 -m zava_cold_chain gauntlet --seed <seed> --team "Table 3" --fixes FX-1,FX-2
 ```
 
 It replays the five public nights plus hidden nights generated from the seed, prices each night, and writes `scorecards/table-3.json`. To qualify for the board:

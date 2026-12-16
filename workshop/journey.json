@@ -815,7 +815,7 @@
       "id": "scorecard",
       "name": "Night Gauntlet scorecard",
       "chapter": "09",
-      "made_by": "python -m zava_cold_chain gauntlet",
+      "made_by": "python3 -m zava_cold_chain gauntlet",
       "kind": "create",
       "path": "scorecards/*.json",
       "reads": [
