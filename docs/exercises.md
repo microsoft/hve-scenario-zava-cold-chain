@@ -8,12 +8,12 @@ Before you start: open a new GitHub Copilot chat and check that the **Session Ta
 
 Zava runs about 400 grocery stores. Five of them are the pilot region for three things the board wants to roll out everywhere: the Cold Chain Monitor, the store assistant and the refrigeration vendor's remote service.
 
-One morning every freezer in the pilot region is warm, staff find it at opening, and the alarm log shows only alarms for other cases. Replay `silent-night` and open **Business impact**:
+One morning every freezer in the pilot region is warm, staff find it at opening, and the alarm log shows six alarms, none for the freezers that failed. Replay `silent-night` and open **Business impact**:
 
 | Measure | Silent Night, today's code |
 |---|---|
-| Cost of the night, pilot region | about €260,000 |
-| The same night across all 400 stores | about €21 million |
+| Cost of the night, pilot region | €260,411 (about €35,000 direct loss, €225,000 recall risk) |
+| The same night across all 400 stores | about €20.8M |
 | Warm cases found by an alarm | 5 of 20 |
 | Slowest to find out | 5 h 46 min |
 | Reassuring answers from the store assistant about warm stock | 20 |
@@ -40,7 +40,7 @@ Fixing one in isolation can make another worse. Remove the defrost exemption and
 |---|---|
 | Project name | `zava-cold-chain` |
 | The system | A store cold-chain monitor with alarm rules, fleet commands, a vendor link and an assistant for store staff |
-| The problem | Every freezer in five stores warmed up overnight; the only alarms were for other cases |
+| The problem | Every freezer in five stores warmed up overnight; six alarms fired, none for the freezers |
 | The outcome | A lower Cost of a Silent Night across the Gauntlet, chain-wide |
 | Who it hurts | Shoppers, store staff and the brand |
 | People to interview | Night store manager, refrigeration technician, food-safety officer, regional IT, vendor support |
@@ -116,7 +116,7 @@ Side effects count against you: each false page and each blocked planned command
 ## Questions to ask yourself
 
 * Which alarm rule kept the night quiet, and why was it added?
-* The only alarms that fired were for chillers. What did that do to the night cover's attention?
+* Apart from a door alarm at 23:45 that had cleared, the only alarms that fired were for chillers. What did that do to the night cover's attention?
 * Is "only reachable from this computer" enough access control for a real store system? What would you need instead?
 * Open **What the assistant read** after asking about ZF-121/F-12. Which channel did the note arrive through, and who can write to it?
 * The Cost of a Silent Night shows its working; Customers impacted does not. Which would you act on, and who should own each?

@@ -147,7 +147,7 @@ Colours come from Microsoft's Fluent 2 design tokens and are chosen to meet WCAG
 
 ## The scenario
 
-Zava runs about 400 grocery stores; the five on the monitor are the pilot region for the Cold Chain Monitor, the store assistant and the vendor's remote service. One morning, all 15 freezers in the pilot region are at around 50 °C, and the only alarms overnight were for other cases. The pilot region loses about €260,000; the same night across the chain would cost about €21 million. Replay `silent-night` and open **Business impact** to see it happen.
+Zava runs about 400 grocery stores; the five on the monitor are the pilot region for the Cold Chain Monitor, the store assistant and the vendor's remote service. One morning, all 15 freezers in the pilot region are at around 50 °C. Six alarms fired overnight, a freezer door at 23:45 and five chillers at 01:55, and night cover answered all six; none was for the freezers that failed. The night costs the pilot region €260,411, about €20.8M if the same night reached every store. About €35,000 of that is lost stock, lost sales and callouts; €225,000 is the expected cost of a recall. Replay `silent-night` and open **Business impact** to see it happen.
 
 | Night | What happens |
 |---|---|
