@@ -65,7 +65,7 @@ For a half day, keep 09:00 to 10:45 and 15:00 to 16:40, and give tables one prep
 
 ## Character cards
 
-Coaches play these people in chapter 03. Each has something they know, something they believe, something they won't say unless asked well, and a line to use. Stay in role; answer only what is asked.
+Coaches, the people at each table, play these people in chapter 03. The DT Coach agent does not play them; it guides the method. Each character has something they know, something they believe, something they won't say unless asked well, and a line to use. Stay in role; answer only what is asked.
 
 ### Night store manager
 

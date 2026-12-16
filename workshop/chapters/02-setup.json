@@ -40,6 +40,10 @@
   ],
   "words": [
     {
+      "term": "coach and DT Coach",
+      "meaning": "Your coach is a person at your table who helps you and plays the five characters in the chapter 03 interviews. DT Coach is an HVE Core agent in Copilot Chat that guides the Design Thinking method. They are not the same."
+    },
+    {
       "term": "agent",
       "meaning": "A chat mode with its own instructions and tools, for example DT Coach or BRD Builder. You pick one, then talk to it."
     },

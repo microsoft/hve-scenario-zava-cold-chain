@@ -91,7 +91,7 @@ The rest of the landing page (**You ship outputs. The business pays for outcomes
   * **Live feed** and **Known issues** for the evidence.
   * **Ask the assistant** to test the AI.
   * **Commands and audit** to see who changed what.
-* Coaches play the five characters from [docs/facilitator.md](docs/facilitator.md) during the Design Thinking interviews.
+* Coaches, the people at each table and not the DT Coach agent, play the five characters from [docs/facilitator.md](docs/facilitator.md) during the Design Thinking interviews.
 
 ### 6. Prove it and decide (Day 3)
 
