@@ -55,9 +55,12 @@ def git_repo(root: Path, git: Optional[str] = shutil.which("git")) -> Result:
         return Result("git", WARN, "This folder isn't a git clone, perhaps an unzipped copy",
                       f"Clone it instead, so you can make your table's branch: git clone {CLONE_URL}")
     branch = subprocess.run([git, "branch", "--show-current"], cwd=root, capture_output=True, text=True, check=False).stdout.strip()
+    if not branch:
+        return Result("git", WARN, "On a detached HEAD, not a branch",
+                      "Chapter 02 makes your table's branch, for example: git switch -c table-3")
     if branch in ("main", "master"):
         return Result("git", WARN, f"On {branch}", "Chapter 02 makes your table's branch, for example: git switch -c table-3")
-    return Result("git", PASS, f"On branch {branch or '(detached)'}")
+    return Result("git", PASS, f"On branch {branch}")
 
 
 def port_free(port: int = 8740) -> Result:

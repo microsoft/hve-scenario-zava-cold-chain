@@ -46,6 +46,21 @@ class Checks(unittest.TestCase):
         self.assertEqual(r.verdict, sc.WARN)
         self.assertIn(sc.CLONE_URL, r.fix)
 
+    def test_main_or_detached_head_warns_to_make_a_branch(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d)
+            git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com"]
+            subprocess.run(git + ["init", "-q", "-b", "main"], cwd=repo, check=True)
+            subprocess.run(git + ["commit", "-q", "--allow-empty", "-m", "x"], cwd=repo, check=True)
+            self.assertEqual(sc.git_repo(repo, git="git").verdict, sc.WARN)
+            subprocess.run(git + ["checkout", "-q", "--detach"], cwd=repo, check=True)
+            r = sc.git_repo(repo, git="git")
+            self.assertEqual(r.verdict, sc.WARN)
+            self.assertIn("detached", r.detail)
+            self.assertIn("git switch -c", r.fix)
+            subprocess.run(git + ["switch", "-q", "-c", "table-3"], cwd=repo, check=True)
+            self.assertEqual(sc.git_repo(repo, git="git").verdict, sc.PASS)
+
     def test_busy_port_warns(self):
         with socket.socket() as s:
             s.bind(("127.0.0.1", 0))
