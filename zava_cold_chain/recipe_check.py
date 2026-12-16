@@ -8,10 +8,13 @@ each time, so the report always quotes the current chapter text. MANUAL and WARN
 """
 from __future__ import annotations
 
+import io
 import json
 import re
 import subprocess
 import sys
+import tarfile
+import tempfile
 import urllib.request
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
@@ -44,6 +47,19 @@ SCENARIO = ("import json\n"
             "w = simulator.run_night('silent-night')\n"
             "n = simulator.run_night('normal')\n"
             "print(json.dumps({'cost': round(business.night_cost(w)['total_eur']), 'normal_alarms': len(n.store.alarms())}))")
+BASE_REFS = ("main", "origin/main", "master")
+CODE_PATHS = ("zava_cold_chain", "data", "nights")
+
+
+def _replay(cwd: Path) -> dict:
+    """Run SCENARIO with the code under cwd."""
+    try:
+        p = subprocess.run([sys.executable, "-c", SCENARIO], cwd=cwd, capture_output=True, text=True, timeout=300)
+    except subprocess.TimeoutExpired:
+        return {"error": "the replay did not finish in 300 seconds"}
+    if p.returncode:
+        return {"error": (p.stderr.strip().splitlines() or [f"exit code {p.returncode}"])[-1]}
+    return json.loads(p.stdout.strip().splitlines()[-1])
 
 
 # ---------- Reading Markdown ----------
@@ -245,16 +261,37 @@ class Run:
         """The silent-night cost and the normal night's alarm count, from the root's own code."""
         if not self.has_code:
             return None
+        return self._once("scenario", lambda: _replay(self.root))
 
+    def baseline_scenario(self) -> Optional[dict]:
+        """The same facts from the untouched code on the base branch, when this root's code has changed since.
+
+        None when there is no git base to compare with, or the code matches it, so the root's own replay is the baseline.
+        """
         def work():
+            if not self.is_git_root():
+                return None
+            ref = next((r for r in BASE_REFS if self.git("rev-parse", "--verify", "-q", r + "^{commit}")), None)
+            if ref is None:
+                return None
             try:
-                p = subprocess.run([sys.executable, "-c", SCENARIO], cwd=self.root, capture_output=True, text=True, timeout=300)
-            except subprocess.TimeoutExpired:
-                return {"error": "the replay did not finish in 300 seconds"}
-            if p.returncode:
-                return {"error": (p.stderr.strip().splitlines() or [f"exit code {p.returncode}"])[-1]}
-            return json.loads(p.stdout.strip().splitlines()[-1])
-        return self._once("scenario", work)
+                same = subprocess.run(["git", "diff", "--quiet", ref, "--", *CODE_PATHS], cwd=self.root,
+                                      capture_output=True, timeout=30).returncode == 0
+                if same:
+                    return None
+                tar = subprocess.run(["git", "archive", "--format=tar", ref, *CODE_PATHS], cwd=self.root,
+                                     capture_output=True, timeout=60)
+            except (OSError, subprocess.TimeoutExpired):
+                return {"ref": ref, "error": f"could not read {ref} from git"}
+            if tar.returncode:
+                return {"ref": ref, "error": f"could not read {ref} from git"}
+            with tempfile.TemporaryDirectory() as tmp:
+                with tarfile.open(fileobj=io.BytesIO(tar.stdout)) as archive:
+                    members = [m for m in archive.getmembers()
+                               if (m.isfile() or m.isdir()) and not Path(m.name).is_absolute() and ".." not in Path(m.name).parts]
+                    archive.extractall(tmp, members=members, **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
+                return {"ref": ref, **_replay(Path(tmp))}
+        return self._once("baseline_scenario", work)
 
     def git(self, *args: str) -> Optional[str]:
         try:
@@ -351,7 +388,17 @@ def ch01(ch: Chapter) -> None:
         ch.add(cost_rule, "auto", FAIL, f"The replay failed: {facts['error']}.")
         ch.add(quiet_rule, "auto", FAIL, f"The replay failed: {facts['error']}.")
     else:
-        ch.add(cost_rule, "auto", PASS if facts["cost"] == expected else FAIL, f"The replay gives \u20ac{facts['cost']:,}.")
+        cost = facts["cost"]
+        verdict, detail = (PASS if cost == expected else FAIL), f"The replay gives \u20ac{cost:,}."
+        if cost != expected:
+            base = ch.run.baseline_scenario()
+            if base and "cost" in base:
+                verdict = PASS if base["cost"] == expected else FAIL
+                detail = (f"This branch changed the code, so its replay gives \u20ac{cost:,}. "
+                          f"On {base['ref']}, the untouched baseline, it gives \u20ac{base['cost']:,}.")
+            elif base:
+                detail += f" Couldn't replay the baseline on {base['ref']}: {base['error']}."
+        ch.add(cost_rule, "auto", verdict, detail)
         ch.add(quiet_rule, "auto", PASS if facts["normal_alarms"] == 0 else FAIL,
                f"{facts['normal_alarms']} alarm(s) on the normal night.")
     for i in range(len(ch.c["done_when"])):

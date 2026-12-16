@@ -71,7 +71,7 @@ MANUAL rules are listed under every status so nobody mistakes EVIDENCED for "don
 
 | Ch | Rule | Kind |
 |---|---|---|
-| 01 | Precondition: `silent-night` replays to the cost quoted in the chapter (€260,411) | auto, needs code |
+| 01 | Precondition: `silent-night` replays to the cost quoted in the chapter (€260,411). If the run's code has changed since `main`, the untouched code on `main` is replayed instead, so a fix that lowers the cost doesn't fail it | auto, needs code |
 | 01 | Precondition: the `normal` night raises no alarm | auto, needs code |
 | 01 | Each of the three "Your table has written down" lines | manual |
 | 02 | `python -m unittest` passes | auto, needs code |

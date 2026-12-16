@@ -11,6 +11,7 @@ import contextlib
 import io
 import json
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -119,6 +120,45 @@ class EmptyRun(unittest.TestCase):
         self.assertEqual(by_source["done_when[2]"]["verdict"], rc.FAIL)
         self.assertEqual(by_source["done_when[3]"]["verdict"], rc.MANUAL)
         self.assertIn("Routine nights raise no alarm", by_source["done_when[3]"]["detail"])
+
+
+class BaselineCost(unittest.TestCase):
+    """Chapter 01's cost is a fact about the untouched code, so a table whose fix lowers it still passes."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp()).resolve()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        for name in ("zava_cold_chain", "data", "nights"):
+            shutil.copytree(journey.ROOT / name, self.tmp / name, ignore=shutil.ignore_patterns("__pycache__"))
+        (self.tmp / "tests").mkdir()
+
+    def git(self, *args):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=self.tmp,
+                       check=True, capture_output=True)
+
+    def lower_the_cost(self):
+        path = self.tmp / "data" / "business.json"
+        spec = json.loads(path.read_text(encoding="utf-8"))
+        next(a for a in spec["assumptions"] if a["key"] == "recall_cost_eur")["value"] = 1000
+        path.write_text(json.dumps(spec), encoding="utf-8")
+
+    def cost_rule(self):
+        rules = rc.check(rc.Run(self.tmp, run_tests=False), only="01")["chapters"][0]["rules"]
+        return next(r for r in rules if r["text"].startswith("Precondition: the silent-night replay"))
+
+    def test_a_branch_that_lowers_the_cost_is_checked_against_main(self):
+        self.git("init", "-q", "-b", "main")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "baseline")
+        self.git("switch", "-q", "-c", "table-3")
+        self.lower_the_cost()
+        rule = self.cost_rule()
+        self.assertEqual(rule["verdict"], rc.PASS, rule["detail"])
+        self.assertIn("main", rule["detail"])
+
+    def test_changed_code_with_no_baseline_still_fails(self):
+        self.lower_the_cost()
+        self.assertEqual(self.cost_rule()["verdict"], rc.FAIL)
 
 
 class ReferenceRun(unittest.TestCase):
