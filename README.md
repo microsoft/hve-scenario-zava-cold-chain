@@ -19,7 +19,7 @@ In this scenario, Zava runs five grocery stores. The sample application, the **C
 
 ## How to run the workshop
 
-The workshop has three parts: frame the business problem, follow the journey chapter by chapter, and use the prototype dashboard as evidence throughout. It runs over three days, or one day on the short track.
+The workshop has six steps: get ready, open the workshop, enter the journey, work through the chapters, use the dashboard as evidence, and prove it on Day 3. It runs over three days, or one day on the short track.
 
 ### 1. Get ready (everyone, before Day 1)
 
@@ -39,16 +39,18 @@ The workshop has three parts: frame the business problem, follow the journey cha
 
 * The terminal prints two links, the Workshop Journey and the dashboard. Open them in whichever browser you like; nothing opens on its own. Press Ctrl+C in the terminal to stop.
 
-### 2. Frame the problem (everyone together, about 30 minutes)
+### 2. Open the workshop (facilitator script, about 30 minutes)
 
-* Open <http://127.0.0.1:8740/journey>. It opens on the Silent Night landing page.
-* Watch the night play out: one freezer warms past its limit, no alarm fires, and the night's cost appears at 08:00. Select **Replay the night** to watch it again.
-* Scroll through the rest of the page together:
-  * **Everything did its job**: every control worked as designed, and the night still cost €260,411.
-  * **You ship outputs. The business pays for outcomes**: what engineers build compared with what Zava is trying to buy.
-  * **Six numbers the board will ask about**: the measures the workshop has to move, each with its goal.
-  * **Outside the workshop, the numbers are real**: cited figures on food and vaccine losses in real cold chains.
-* Ask the room: which of the six numbers would you put your name to, and who should own it?
+This step is for the trainer, in front of the room. Everyone else watches.
+
+1. **Say the problem in one line.** "Freezers fail overnight, nobody finds out until morning, and Zava loses the stock and its shoppers' trust."
+2. **Play the night.** Open <http://127.0.0.1:8740/journey>. The landing page replays one freezer, F-12 in store ZF-118, warming past its limit. Watch the two alarm counters: alarms keep firing elsewhere in the five stores, six by 01:59, and none of them is for this freezer. Select **Replay the night** to watch it again.
+3. **Say what the alarms did.** "Six alarms fired: a freezer door at 23:45, then five chillers at 01:55. Night cover answered every one. None was for the fifteen freezers that failed." This is the point of **Everything did its job**: every rule worked as written, and the night still cost €260,411.
+4. **Say where the money goes.** About €35,000 is lost stock, lost sales and callouts. €225,000 is the expected cost of a recall. Across all 400 stores the same night would cost about €20.8M. Always say euros, and always the same figures.
+5. **Say the lesson.** "Zava's monitor has 16 screens and still missed every freezer. You're not here to learn the dashboard. You're here to find the change the business needs, and part of that may be cutting what nobody looks at."
+6. **Ask the room one question.** "What would have to be true for a warm freezer to be noticed in minutes, without paging anyone for a routine defrost?" Write the answers up; don't solve them yet.
+
+The rest of the landing page (**You ship outputs. The business pays for outcomes**, **Six numbers the board will ask about**, **Outside the workshop, the numbers are real**) is reference: point at it, don't read it out. The same script, with what to say if someone asks "so were there alarms or not?", is in [docs/facilitator.md](docs/facilitator.md#opening-talk-track).
 
 ### 3. Enter the journey
 

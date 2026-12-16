@@ -9,7 +9,7 @@
     "docs": "https://microsoft.github.io/hve-core/docs/hve-guide/lifecycle/"
   },
   "minutes": 60,
-  "scenario": "One morning every freezer in Zava's five pilot stores is warm, and the only alarms all night were for other cases. The night costs the pilot region €260,411, and the same night across 400 stores would cost about €20.8M.",
+  "scenario": "One morning every freezer in Zava's five pilot stores is warm. Six alarms fired overnight, none of them for those freezers. The night costs the pilot region €260,411, and the same night across 400 stores would cost about €20.8M.",
   "why": "Everyone in the room needs to see the same night and the same money before anyone talks about fixes. The Cost of a Silent Night is the figure the Investment Board judges on Day 3.",
   "objective": "Say what the Silent Night cost, where that figure comes from on Business impact, and what must not change.",
   "needs": [],
@@ -54,7 +54,9 @@
     ],
     "mistakes": [
       "Jumping to a fix before the night has finished replaying",
-      "Treating the €20.8M as a forecast when it is a what-if built from the sliders"
+      "Treating the €20.8M as a forecast when it is a what-if built from the sliders",
+      "Reading Everything did its job as no alarms fired. Six did, and none was for the freezers that failed.",
+      "Studying every screen of the monitor instead of asking what the night cover needed to see"
     ],
     "step_in": [
       "When a table starts naming a culprit. Steer them back to what each person on shift could see."
@@ -72,7 +74,7 @@
       {
         "at": "09:00",
         "minutes": 10,
-        "do": "Welcome the room. State the outcome: cut the Cost of a Silent Night without breaking routine operations, measured on hidden nights on Day 3."
+        "do": "Welcome the room. Say the business problem in one line: freezers fail overnight, nobody finds out until morning, and Zava loses the stock and its shoppers' trust. Then state the outcome: cut the Cost of a Silent Night without breaking routine operations, measured on hidden nights on Day 3. The full talk track is in [docs/facilitator.md](docs/facilitator.md)."
       },
       {
         "at": "09:10",
@@ -82,7 +84,7 @@
       {
         "at": "09:40",
         "minutes": 10,
-        "do": "Stop at 08:00 on the newspaper. Read the headline aloud, then show €260,411 for the pilot region and about €20.8M chain-wide."
+        "do": "Stop at 08:00 on the newspaper. Read the headline aloud, then show €260,411 for the pilot region: about €35,000 is lost stock, sales and callouts, and €225,000 is the expected cost of a recall. Then show about €20.8M chain-wide."
       },
       {
         "at": "09:50",
